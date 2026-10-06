@@ -1,11 +1,11 @@
 # Nonlinear weight selection
 
-This directory reproduces the current manuscript's nonlinear coupling experiment,
-Supplement Table `nonlinear-weights`, the supplementary strong-direction power table, and the independent
+This directory contains the nonlinear coupling experiment, Supplement Table
+`nonlinear-weights`, the strong-direction power table and the independent
 interval verification. The model uses two Euler substeps per observation interval:
 `dX = -X dt + dW`, `dY = kappa tanh(X) dt`. Only kappa is fitted.
 
-Run from the release root with the environment in `requirements.txt`:
+Run from the repository root with the environment in `requirements.txt`:
 
 ```text
 .\.venv\Scripts\python.exe experiments/nonlinear_weight_selection/coupling.py
@@ -16,7 +16,7 @@ The first command uses 64 fits at each of n=64, 1024 and 16384, 262,144 pilot
 paths and 32,768 evaluation paths, with seed 2026092121. It writes `coupling/`.
 The second validates the first n=1024 fit from `coupling/fits.csv` using independent
 seed 2026092141 and 262,144 / 2,097,152 nested paths; it writes `separation/`.
-These commands regenerate the included tables. Use `--out-dir` for separate
+These commands regenerate the included results. Use `--out-dir` for separate
 outputs; the validation input remains `coupling/fits.csv` next to the script.
 `--plot-only` redraws existing tables. `--evaluate-only` on coupling.py reuses
 its pilot bounds and requires the same experiment settings.
@@ -37,6 +37,3 @@ and mean `weak_matched`. The supplementary strong-power table uses
 Both coupling values and all fits are retained, including the interval missing
 the truth. The rules were developed during the study; this is not a preregistered
 experiment. The interval check validates one fixed training interval, not all fits.
-
-Full derivations and assumptions are in the manuscript and supplement.
-Saved metadata records the numerical settings and run environment.

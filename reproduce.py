@@ -51,8 +51,7 @@ def paper_tables(task: str, out_dir: Path) -> None:
 
 
 def paper_figures(out_dir: Path) -> None:
-    """Build the manuscript figures and retained historical comparisons."""
-    from experiments import make_paper1_core_figures as core
+    """Build the twelve figures cited in the manuscript."""
     from experiments import make_manuscript_figures as styled
 
     residuals = ROOT / "output/sir_figure_data/residuals"
@@ -61,12 +60,6 @@ def paper_figures(out_dir: Path) -> None:
         from experiments.replay_fixed_calendar_residual_paths import main as replay
         replay()
     out_dir.mkdir(parents=True, exist_ok=True)
-    core.FIGURE_DIR = out_dir
-    core.configure_style()
-    core.make_reference_law_figure()
-    core.make_nordic_audit_figure()
-    core.make_random_country_replication_figure()
-    core.make_nordic_window_sensitivity_figure()
     styled.main(["--out-dir", str(out_dir)])
 
 
@@ -94,7 +87,7 @@ def main() -> None:
         ):
             if not (OUT_DIR / name).is_file():
                 parser.error(
-                    f"Missing {OUT_DIR / name}. Unpack the matching artifact bundle's "
+                    f"Missing {OUT_DIR / name}. Unpack the matching data and model bundle's "
                     "cache/ and models/ folders beside reproduce.py; see README.md."
                 )
         summarize(OUT_DIR, out_dir / "tables", mc_reps=100_000, seed=20260711)

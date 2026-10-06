@@ -1,24 +1,24 @@
 # Weight selection with nonlinear feedback
 
-The main experiment is the four-substep example in Section 4.3 and Supplementary
-Section "Weight selection with feedback". Only kappa is unknown. Training follows the
-model; the specified departure adds independent Y noise to the future path.
+This study uses the four-substep model in Section 4.3 and Supplementary Section
+"Weight selection with feedback". Only kappa is unknown. Training data follow
+the model; the specified departure adds independent Y noise to the future path.
 Every final reference path comes from the same fitted model used for selection.
 
-The 16 complete repetitions were fixed before generating this batch. Their
+The batch size of 16 was fixed before generating the training data. The
 seeds are `976000001 + 1000*i`, for `i=0,...,15`. Each repetition includes new
 training, simulated training inversion, preparation of weights, selection and
 one final test under each of the null and departure. No repetition is omitted.
 
 ## Reproduce the reported results
 
-From the release root, run:
+From the repository root, run:
 
 ```powershell
 .\.venv\Scripts\python.exe experiments/feedback_weight_selection/summarize.py
 ```
 
-This recomputes the paired binomial bounds from saved counts, checks selection,
+This recalculates the paired binomial bounds from saved counts, checks selection,
 replays the final tests and writes `fits.csv` and `summary.csv` under
 `output/feedback_weight_selection/`. It does not rerun fitting or selection.
 The reported counts are 16 selections, 1 null rejection and 4 departure
@@ -37,7 +37,7 @@ checks. Output paths in the settings are relative to the repository root.
 .\.venv\Scripts\python.exe experiments/feedback_weight_selection/four_step.py --check-only --out-dir output/feedback_weight_selection/check
 ```
 
-The checks compare the score with a separate literal Euler calculation and
+The checks compare the score with an independent step-by-step Euler calculation and
 check training and score interval inclusion on finite grids. The supplement
 gives the continuous inclusion argument in real arithmetic. The double
 precision interval code uses outward rounding and numerical guards; it is
@@ -45,7 +45,7 @@ not a formally certified interval-arithmetic implementation.
 
 ## Repeat the experiment
 
-One original complete repetition is:
+To rerun fit00:
 
 ```powershell
 .\.venv\Scripts\python.exe experiments/feedback_weight_selection/four_step.py --training 1024 --training-simulations 2047 --interval-tolerance .001 --pilot 2048 --cells 16 --evaluation 0 --marginal-test --alpha .024 --bound-method extrema --state-form direct --seed 976000001 --out-dir output/feedback_weight_selection/rerun/fit00
@@ -53,9 +53,9 @@ One original complete repetition is:
 
 For the other repetitions, change the seed and output directory using the
 formula above. Each fit uses 2,047 simulated training datasets of size 1,024
-and 1,021,952 Q reference paths during selection. The summary command is the
-short route to the published numbers; full simulation is substantially more
-expensive. Pass `--source output/feedback_weight_selection/rerun` to summarize
+and 1,021,952 Q reference paths during selection. Full simulation takes much
+longer than recalculating the saved results. Pass
+`--source output/feedback_weight_selection/rerun` to summarize
 a completed rerun of all 16 fits.
 
 The fixed 16-cell cover and five candidate weights use `extrema` bounds:
@@ -66,8 +66,7 @@ cell. Settings were chosen using an earlier fit before this batch's training
 data were generated. Earlier exploratory batches are not pooled with these
 16 repetitions.
 
-The numerical functions are copied from the research implementation, with
-imports collected in `support.py`. The saved runs used Python 3.13.6,
+The saved runs used Python 3.13.6,
 NumPy 2.4.2 and SciPy 1.17.0. Only NumPy and SciPy are needed for this example.
 
 ## When kappa and sigma are both unknown
@@ -101,7 +100,7 @@ The training, weight-preparation and two probability-check seeds are
 989000001, 990000021, 990000001 and 991000001, respectively. Observed and
 simulated training inputs use training-seed offsets 10 and 11; future target
 noise uses checking-seed offset 1. Candidate parameters share each stage's
-Gaussian inputs. The scripts retain the complete original stream layout.
+Gaussian inputs. The scripts use the recorded order of random draws.
 
 To regenerate the fitted moments, all saved training ranks, prepared weights
 and both probability checks, add `--replay`. This uses the original seeds
@@ -109,5 +108,4 @@ and about 24.5 million fitted reference paths. Preparation uses 1,024
 independent fitted paths. The first check uses 16,384 independent groups of
 499 references; the second uses 32,768 groups. The files under
 `joint_results/` retain the exact parameter values, settings and rates.
-The numerical functions are copied from the corresponding research scripts;
-the table calculation needs only NumPy and SciPy.
+The table calculation needs only NumPy and SciPy.

@@ -1,9 +1,8 @@
-# Data and artifact sources
+# Data and model sources
 
 ## OWID COVID-19 data
 
-The analysis uses the Our World in Data COVID-19 data pipeline. The official
-download and catalog documentation is:
+The analysis uses Our World in Data COVID-19 records. Download documentation:
 
 - [OWID COVID-19 data documentation](https://docs.owid.io/projects/etl/api/covid/)
 
@@ -31,8 +30,8 @@ The S/I inputs are reconstructed proxies, not directly measured epidemic states.
 
 ## Model checkpoints
 
-The matching bundle supplies the fitted `.eqx` checkpoints used by the
-reported analyses. The checkpoint filenames are storage labels only. The
+The matching bundle supplies the fitted `.eqx` models used by the
+reported analyses. Their filenames are storage labels. The
 reported SDE-native fit uses the nine development countries
 `DEU, FRA, ITA, ESP, NLD, BEL, AUT, CHE, GBR`; `FIN`, `NOR`, and `SWE` are the
 held-out countries used for descriptive analyses with outcome-selected windows.
@@ -42,26 +41,25 @@ are listed in `REPRODUCE.md` and are set in the analysis runners.
 
 ## Generated results
 
-The matching bundle supplies retained fitted-null draws, result tables, and
-expensive simulation outputs under `cache/summaries/`. The source release
-contains the scripts that regenerate them and
-`docs/REPRODUCTION_MAP.md` maps each computational Figure/Table to its script
-and command. Figures and compiled documents are regenerated under `output/`.
+The bundle supplies fitted-model reference samples, result tables and saved
+simulation outputs under `cache/summaries/`. The scripts regenerate these
+results. [REPRODUCTION_MAP.md](docs/REPRODUCTION_MAP.md) lists the inputs and
+commands for each figure and table. Generated figures and tables go to `output/`.
 
-The current source release also includes the small per-fit neural comparison
+This package includes the small per-fit neural comparison
 tables under `output/neural_training_comparison/` and the
-manuscript-cited nonlinear weight study under
+nonlinear weight study under
 `experiments/nonlinear_weight_selection/`.
 These reproduce the supplementary neural comparison table and the supplementary
 nonlinear comparison tables without the large artifact bundle.
-The full neural per-path scores and checkpoints are separate artifacts, or
+The full neural per-path scores and fitted models are in the separate bundle, or
 can be regenerated with the commands in `REPRODUCE.md`.
 
 The self-contained feedback study is in `experiments/feedback_weight_selection/`.
 Its `results/` directory retains all 16 repetitions' settings, counts, bounds
 and final ranks; `joint_results/` contains the training ranks and probability
 checks for the supplementary two-parameter exclusion table. The included
-scripts rebuild the summaries and replay the final tests using only NumPy
+scripts recalculate the summaries and replay the final tests using only NumPy
 and SciPy. Full simulation and its additional cost are described in that
 directory's README.
 

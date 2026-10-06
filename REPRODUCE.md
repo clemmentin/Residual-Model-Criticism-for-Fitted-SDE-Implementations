@@ -1,25 +1,25 @@
-# Current paper reproduction protocol
+# Reproduction instructions
 
-Run all commands from the root of this directory. Requires Python 3.12.
+Run all commands from the repository root with Python 3.12. These instructions
+cover the 29 September 2026 paper, with five main and seven supplementary figures.
 
-Commands below use the virtual environment's Python explicitly; activation is
-not required. On Linux/macOS use `.venv/bin/python` and forward slashes in paths.
+On Linux/macOS, replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`
+and use forward slashes in paths.
 
 For the nonlinear and neural comparison tables, install the dependencies and run
 `.\.venv\Scripts\python.exe reproduce.py tables`. Their small per-fit numerical sources are
-included in this release. The command aliases are retained: `table1` is the
-nonlinear weight comparison, now in the supplement, and `table2` is the
-neural conditional-score comparison in Supplementary Section S5.2. The supplementary
+included in this package. `table1` is the supplementary nonlinear weight
+comparison, and `table2` is the neural conditional-score comparison in
+Supplementary Section S5.2. The supplementary
 5,000-refit benchmark uses `.\.venv\Scripts\python.exe reproduce.py full-refit`
-and requires the artifact bundle.
+and requires the data and model bundle.
 
-`.\.venv\Scripts\python.exe reproduce.py figures` produces the twelve current figures and three
-retained historical comparisons. See step 4 for its inputs and the first-run CZE/GRC path replay.
+`.\.venv\Scripts\python.exe reproduce.py figures` produces the twelve cited
+figures. Section 4 lists its inputs and explains the CZE/GRC path replay.
 
 For the feedback extension in Supplementary Section S3.7, run
 `.\.venv\Scripts\python.exe experiments/feedback_weight_selection/summarize.py`.
-It rebuilds the bounds from saved paired counts and replays the 16 final tests
-at internal rank level 0.024; the overall null upper bound is 0.048453125.
+It recalculates the bounds from saved paired counts and replays the 16 final tests.
 The [experiment README](experiments/feedback_weight_selection/README.md)
 gives the model, seeds, dependencies and commands for full simulation.
 
@@ -31,23 +31,17 @@ It rebuilds the bounds from included results for one fixed training dataset;
 For a new SIR fit, `.\.venv\Scripts\python.exe reproduce.py sir-settings` prints the reported
 nine-country configuration and `.\.venv\Scripts\python.exe reproduce.py sir-fit` fits it into
 `output/sir_fit/`. Existing valid outputs there are loaded; a new `--out-dir`
-requests a separate fit. This does not run the country audits below or replace
-their retained checkpoints. `train_sde.py` remains the development-template
-entry point.
+requests a separate fit. The country audits use their saved models and must
+be run separately.
 
-**Windows:** unpack near the drive root (e.g. `C:\repro\`). Some artifact
-paths in the bundle are long (`cache/summaries/random_country_selection_sensitivity/.../evaluation/<ISO>/<window>/null_metric_draws.csv`),
-and under a deep working directory the 260-character `MAX_PATH` limit can
-affect them.
-Either keep the path short or enable long paths (`git config --system
-core.longpaths true` and the Win32 `LongPathsEnabled` policy). Not an issue
-on Linux/macOS.
+**Windows:** unpack into a short path such as `C:\repro\`. Some filenames in
+the bundle can exceed the Windows path-length limit under a deep directory.
 
 ## Key settings
 
-`config.py` holds the development *baseline* template. The reported models
-override it. The table below records the settings used by the reported runs;
-the source code and this document are the authoritative description.
+`config.py` contains development defaults. The runners change these for the
+reported models. The table lists the final settings and where they are set;
+[SETTINGS.md](SETTINGS.md) explains the differences from `config.py`.
 
 | Setting | Reported value | Where set | Cross-reference |
 | --- | --- | --- | --- |
@@ -60,12 +54,11 @@ the source code and this document are the authoritative description.
 | Reconstruction horizon | 28 days (`recov28_frzgamma`); `config.py` default is 14 | `CASES` in `experiments/run_sir_bi_bootstrap.py` | Supplement, "Reconstruction on the recorded scale" |
 | gamma | frozen (`FREEZE_GAMMA = True`) | `CASES["recov28_frzgamma"]` | Supplement, "Fitted implementation" |
 | Solver substeps | 10 projected Euler substeps/day, `SDE_SUBSTEP_DT = 0.1`, `FAST_EULER_LOSS = False` | `config.py` and `run_sir_sde_native_country_audit.py` | Supplement, "Fitted implementation" |
-| Optimiser | 60 fixed epochs, batch 512, AdamW wd 1e-4, grad-clip 1; cosine LR starts at 5e-3, last applied LR is about 5.1834e-4 | `config.py`; `sir_training.py`; details below | Supplement, "Training uses 60 fixed epochs..." |
+| Optimiser | 60 fixed epochs, batch 512, AdamW weight decay 1e-4, gradient clipping at 1; cosine learning rate starts at 5e-3, last applied rate about 5.1834e-4 | `config.py`; `sir_training.py`; details below | Supplement, "Training uses 60 fixed epochs..." |
 | Training-data seed | `SEED = 42` | `config.py` | Supplement, training protocol |
 | Full-refit seed | `20260710`; 5,000 outer replicates, 500 pilot paths, 999 evaluation paths | `experiments/bi_synthetic_full_refit_internal_pvalue_calibration.py` | Supplement, `internal-p-full` |
-| Incremental benchmark seed | `20260716`; 200 null and 200 alternative refits per scenario | `experiments/bi_synthetic_incremental_power_benchmark.py` | Archived benchmark |
 | Coordinate-ablation seeds | `20260828`--`20260833`, one per condition/strength row | the six commands below | Supplement, coordinate/calibration tables |
-| Evaluation-bank seeds | draw 20260813, Nordic bank 20260814, geometry-precision FIN/NOR/SWE 20260720/21/22, synthetic geometry master 2026082807 | the corresponding runner defaults and commands below | see `docs/REPRODUCTION_MAP.md` |
+| Other experiment seeds | country draw 20260813, Nordic bank 20260814, linear geometry simulation 2026082807 | the corresponding runner defaults and commands below | see `docs/REPRODUCTION_MAP.md` |
 
 For the reported 12,661 training sequences, each epoch uses 24 full batches
 of 512 and drops the remaining 373 sequences after shuffling. This gives
@@ -83,13 +76,10 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p "test*.py" -q
 ```
 
-These are ordinary installation, syntax, and unit-test checks for a clean run.
+## 2. Supply the data and models
 
-## 2. Supply the matching artifacts
-
-The [data and model deposit](https://doi.org/10.5281/zenodo.22212995)
-currently has restricted file access. Once you have the matching artifact
-bundle, unpack these directories at the
+The [data and model deposit](https://doi.org/10.5281/zenodo.22212995) is available
+online. Download the matching bundle and unpack these directories at the
 repository root:
 
 ```text
@@ -102,8 +92,7 @@ release. CZE/GRC path files under `output/sir_figure_data/residuals/`
 are optional: step 4 reconstructs them if missing. Fresh neural score-level
 reanalysis requires both full neural output directories (or the refits below).
 
-If the retrospective 2026-08-31 window-sensitivity result is cited, the bundle
-must also include
+The country/window comparison requires
 `cache/summaries/random_country_selection_sensitivity/fixed_calendar_and_neighbor_windows/`.
 
 The fixed-calendar CZE result is retained under
@@ -111,33 +100,16 @@ The fixed-calendar CZE result is retained under
 The second fixed-calendar GRC result is retained under
 `cache/summaries/fixed_calendar_holdout/second_holdout/`.
 
-The source repository excludes these large or separately licensed artifacts.
+The source repository excludes these large or separately licensed files.
 Table aggregation and the feedback examples can run without them; SIR analyses
 and the complete figure build require the bundle.
 
 ## 3. Reproduce the numerical results
 
-The current tables, feedback example and diagnostics are listed in
-docs/REPRODUCTION_MAP.md. The supplement retains the full-refit benchmark,
-coordinate/calibration study and short country/window comparisons.
-The detailed reconstruction-memory audit and historical figure galleries
-remain available below as research records.
-
-Use the retained CSV/NPZ results for ordinary figure and table reproduction.
-The runners below regenerate the same analyses when a fresh simulation is
-needed; they perform only the input, parameter, and output checks required for
-the calculation itself.
-
-The retained draw-level exports can be regenerated with the following runners
-when the matching bundle is available. The country runner writes
-the paper-facing `country_cv_bi_bootstrap_full_*.csv` aliases:
-
-```powershell
-.\.venv\Scripts\python.exe experiments\run_country_cv_obsscale_audit.py bootstrap-smoke --n-bootstrap 500 --write-full-aliases
-.\.venv\Scripts\python.exe experiments\run_sir_two_layer_bi_audit.py baseline_frzgamma baseline_zwd1_frzgamma recov28_frzgamma --n-bootstrap 500 --out-dir cache\summaries\two_layer_bi_centering_compare
-.\.venv\Scripts\python.exe experiments\summarize_two_layer_bi_null_split.py --dir cache\summaries\two_layer_bi_centering_compare
-.\.venv\Scripts\python.exe experiments\reproduce_random_country_5000_reference_draws.py  # exploratory BGR/HUN/SVK batch
-```
+[REPRODUCTION_MAP.md](docs/REPRODUCTION_MAP.md) lists the inputs and commands
+for each figure and table. Use the saved CSV/NPZ results to rebuild the figures
+and tables. The commands below rerun the reported analyses when new simulation
+is needed.
 
 ### Full-refit calibration (`internal-p-full`)
 
@@ -170,74 +142,35 @@ fits.
 When resuming a new full-refit run, keep the original `--seed`; changing it
 requires a new `--out-dir` or explicit `--overwrite`.
 
-### Supporting comparisons and earlier analyses
+### Coordinate comparison and SIR checks
 
-The commands below reproduce supporting experiments and earlier analyses.
-The current manuscript summaries are identified in docs/REPRODUCTION_MAP.md.
-Runners use the matching bundle where required; deterministic reconstruction
-audits need only `cache/owid_covid_data.csv`.
+The six coordinate commands reproduce the supplementary comparison.
+The SIR checks use the matching bundle; the recovery-rate reconstruction
+check needs only `cache/owid_covid_data.csv`.
 
 ```powershell
-.\.venv\Scripts\python.exe experiments\bi_synthetic_incremental_power_benchmark.py --seed 20260716 --out-dir cache\summaries\synthetic_incremental_power_split_r200  # supplementary benchmark
 .\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond1_lo --kappa 0.5 --extra-sigma1 0.020 --scale-factor 1.06 --seed 20260828 --out-dir cache\summaries\coordinate_ablation  # coordinate-ablation tables; repeat for all six rows below
 .\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond1_hi --kappa 0.5 --extra-sigma1 0.030 --scale-factor 1.08 --seed 20260829 --out-dir cache\summaries\coordinate_ablation
 .\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond2_lo --kappa 2.0 --extra-sigma1 0.120 --scale-factor 1.05 --seed 20260830 --out-dir cache\summaries\coordinate_ablation
 .\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond2_hi --kappa 2.0 --extra-sigma1 0.160 --scale-factor 1.10 --seed 20260831 --out-dir cache\summaries\coordinate_ablation
 .\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond3_lo --kappa 2.0 --nonlinear-kappa --extra-sigma1 0.050 --scale-factor 1.05 --seed 20260832 --out-dir cache\summaries\coordinate_ablation
 .\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond3_hi --kappa 2.0 --nonlinear-kappa --extra-sigma1 0.060 --scale-factor 1.10 --seed 20260833 --out-dir cache\summaries\coordinate_ablation
-.\.venv\Scripts\python.exe experiments\audit_sir_gamma_reconstruction.py --output tmp\gamma_reconstruction.json  # gamma-reconstruction table
-.\.venv\Scripts\python.exe experiments\bi_synthetic_solver_calibration.py   # solver-sensitivity check
+.\.venv\Scripts\python.exe experiments\audit_sir_gamma_reconstruction.py --output tmp\gamma_reconstruction.json  # recovery-rate reconstruction check
 .\.venv\Scripts\python.exe experiments\run_sir_tangent_map_comparison.py    # direct one-day sim / positive-part branch / geometry precision
 .\.venv\Scripts\python.exe experiments\audit_sir_te7_deletion.py --output tmp\te7_deletion.json  # lag-7 component-deletion check
 .\.venv\Scripts\python.exe experiments\run_sir_sde_native_short_window_audit.py --phase freeze  # freeze the 30-increment schedule
 .\.venv\Scripts\python.exe experiments\run_sir_sde_native_short_window_audit.py --phase evaluate  # evaluate the frozen schedule
 ```
 
-The SDE-native country and temporal extensions use the same explicit phase
-pattern when regenerated from a fresh artifact root:
+To rerun the country and Nordic-window analyses in a fresh copy of the
+repository containing the data and model bundle:
 
 ```powershell
 .\.venv\Scripts\python.exe experiments\run_sir_sde_native_country_audit.py --phase develop
 .\.venv\Scripts\python.exe experiments\run_sir_sde_native_country_audit.py --phase evaluate
 .\.venv\Scripts\python.exe experiments\run_sir_sde_native_temporal_audit.py --phase freeze
 .\.venv\Scripts\python.exe experiments\run_sir_sde_native_temporal_audit.py --phase evaluate
-.\.venv\Scripts\python.exe experiments\run_sir_geometry_aware_country_bi.py --val FIN NOR SWE --n-bootstrap 500 --seed 20260706
-.\.venv\Scripts\python.exe experiments\run_sir_geometry_precision_country_bi.py --val FIN NOR SWE --evaluation-paths 5000
 ```
-
-### Derived SIR reporting tables
-
-These reporting-layer commands consume the cached diagnostic inputs; they do
-not refit models. The matching bundle already retains the paper-facing tables.
-It also includes `bi_bootstrap/sir_bi_bootstrap_draws.csv` and the five
-`summary_<experiment>.csv` forecast inputs under `cache/summaries/`.
-Missing or non-finite forecast inputs stop the table builder before it writes.
-The SWD runner uses seven checkpoints: baseline and recov28 with trainable or
-frozen gamma, frozen-gamma zwd0p1 and zwd1, and recov28_dyn14. All seven are
-included under the bundle's `models/` directory.
-Their archived validation-loss columns use the one-day Euler approximation,
-explicitly fixed in `_validation_nll`; the SWD forecast paths still use the
-projected substep simulator. This historical reporting convention does not
-change the corrected model's matched-substep training and SDE-native audit.
-
-```powershell
-.\.venv\Scripts\python.exe experiments\run_sir_swd_kernel_diagnostic.py
-.\.venv\Scripts\python.exe experiments\run_sir_trec_gamma_decoupling.py
-.\.venv\Scripts\python.exe experiments\build_sir_bi_audit_scorecard.py
-.\.venv\Scripts\python.exe experiments\build_sir_bi_global_fitted_null_score.py
-.\.venv\Scripts\python.exe experiments\build_sir_crossfit_main_calibration.py
-.\.venv\Scripts\python.exe experiments\build_country_bi_evidence_tables.py --input-root cache\summaries\corrected_country_bi\fixednorm_matchedsolver --artifact-prefix corrected --output-stem corrected --case recov28_frzgamma --countries FIN NOR SWE  # corrected component-rank table
-```
-
-To regenerate the main BI draw file instead of using the bundle's copy:
-
-```powershell
-.\.venv\Scripts\python.exe experiments\run_sir_bi_bootstrap.py baseline_frzgamma recov28_frzgamma baseline_zwd1_frzgamma --n-bootstrap 500
-```
-
-The coordinate-ablation intermediates (reference banks, per-step covariances,
-per-replicate fits) were not retained; the released exports and the six
-commands above reproduce the supplementary coordinate/calibration comparison.
 
 ### Summarize the coordinate-ablation tables
 
@@ -264,29 +197,11 @@ they occur between settings in the shared random stream, which preserves
 the reported bootstrap intervals. No fitting is performed. Use `--input-dir`
 and `--output` for a separate set of trial results and summary.
 
-### Regenerate the corrected country-BI table inputs
+The coordinate experiment's intermediate reference banks, per-step
+covariances and per-replicate fits were not retained. The saved trial exports
+and six simulation commands above reproduce the reported comparison.
 
-For the archived table `corrected-full`, use the corrected checkpoints, all
-three countries, 500 paths per country and seed 20260706. Run the following
-in a fresh artifact root when regenerating the retained inputs:
-
-```powershell
-foreach ($country in @('FIN', 'NOR', 'SWE')) {
-    .\.venv\Scripts\python.exe experiments\run_confirmatory_country_bi.py --val $country --case recov28_frzgamma --n-bootstrap 500 --seed 20260706 --model-root models\country_cv\corrected_fixednorm_matchedsolver --out-dir cache\summaries\corrected_country_bi\fixednorm_matchedsolver --artifact-prefix corrected --analysis-role posthoc_corrected_reanalysis
-}
-.\.venv\Scripts\python.exe experiments\build_country_bi_evidence_tables.py --input-root cache\summaries\corrected_country_bi\fixednorm_matchedsolver --artifact-prefix corrected --output-stem corrected --case recov28_frzgamma --countries FIN NOR SWE
-```
-
-The runner's historical defaults point to the earlier `confirmatory` analysis;
-the explicit overrides above select the corrected models and the filenames
-expected by the table builder. On Linux/macOS, run the first Python command
-once for each `--val FIN`, `--val NOR` and `--val SWE`, with the same remaining
-arguments. These runs use the retained plug-in residual map; the paired
-tangent-map calculation gives the same displayed component ranks, as stated
-in the table caption. The paired map comparison is reproduced with
-`experiments/run_sir_tangent_map_comparison.py` in the commands above.
-
-### New random-country window-sensitivity result
+### Country and window comparisons
 
 This retrospective result tests three neighboring windows and three common
 calendar starts for each of LTU, MDA, and SVN. It generated 18 new fitted-null
@@ -301,20 +216,25 @@ To regenerate it from the matching bundle:
 .\.venv\Scripts\python.exe experiments\run_random_country_selection_sensitivity.py --phase evaluate
 ```
 
-To reproduce the country-eligibility and window-placement audit retained in the research records (the 22-country pool
-reconstruction and the window-shift table), from an OWID snapshot placed at
+To check country eligibility and window placement from
 `cache/owid_covid_data.csv`:
 
 ```powershell
 .\.venv\Scripts\python.exe experiments\audit_country_selection_rules.py --json docs\results\country_selection_audit.json
 ```
 
-For a fresh registered LTU/MDA/SVN protocol root, the country draw runner
-must be executed in its recorded phase order:
+To regenerate the LTU/MDA/SVN country draw and results in a fresh copy of the
+repository containing the bundle, run the phases in this order:
 
 ```powershell
 .\.venv\Scripts\python.exe experiments\run_registered_random_country_replication.py --phase draw
 .\.venv\Scripts\python.exe experiments\run_registered_random_country_replication.py --phase evaluate
+```
+
+The country comparison table also includes the earlier BGR/HUN/SVK batch:
+
+```powershell
+.\.venv\Scripts\python.exe experiments\reproduce_random_country_5000_reference_draws.py
 ```
 
 ### Fixed-calendar CZE and GRC holdouts
@@ -332,8 +252,8 @@ gave \(S_{\mathrm{CE}}=5.9226\), above all 2,500 reference scores, for rank
 
 To regenerate the selection and then the 5,000-path bank:
 
-Use these commands from a fresh artifact root; when the retained files are
-already present, use them directly instead of overwriting them.
+Run these phases in a fresh copy of the repository containing the bundle.
+For an existing frozen draw, run only the evaluation phase.
 
 ```powershell
 .\.venv\Scripts\python.exe experiments\run_fixed_calendar_holdout.py --phase freeze
@@ -358,9 +278,6 @@ Inputs are the matching `cache/` and `models/` bundle, the included nonlinear
 The twelve cited figures comprise five in the main paper and seven in the
 supplement. Eleven are generated from numerical inputs; the conceptual
 Figure 2 is copied from `assets/score_comparisons.pdf` without simulation.
-The command also retains three earlier comparisons:
-`paper1_geometry_protocol_comparison`, `paper1_nordic_sde_native_audit` and
-`paper1_random_country_replication`.
 The command reconstructs window-energy ratios from the archived component
 summaries. If CZE/GRC residual files are missing, it runs
 `experiments/replay_fixed_calendar_residual_paths.py`, replaying the recorded
@@ -369,28 +286,24 @@ It does not refit the epidemic model.
 
 Outputs go to `output/figures/`. The submission figure filenames are listed
 in `docs/REPRODUCTION_MAP.md`.
-The individual plotting commands are:
+To replay the CZE/GRC paths or run the figure builder directly:
 
 ```powershell
 .\.venv\Scripts\python.exe experiments/replay_fixed_calendar_residual_paths.py
-.\.venv\Scripts\python.exe experiments/make_paper1_core_figures.py --out-dir output/figures
 .\.venv\Scripts\python.exe experiments/make_manuscript_figures.py
 ```
 
 The last command writes `output/figures/`; `--additions-only`
 rebuilds the neural, MDA-dependence, nonlinear-weight and feedback-weight
-figures. The older
-core builder also writes historical figures not cited by the current manuscript.
-To regenerate the optional finite-step and linear simulation caches first:
+figures. To rerun the supplementary linear covariance check and the
+coordinate-sensitivity simulation:
 
 ```powershell
 .\.venv\Scripts\python.exe experiments/finite_step_geometry_synthetic.py --out-dir cache/summaries/finite_step_geometry_synthetic
 .\.venv\Scripts\python.exe experiments/run_linear_geometry_mechanism.py run
 ```
 
-The exact current figure/table mapping is in `docs/REPRODUCTION_MAP.md`.
-
-## 5. Current nonlinear weight-selection experiment
+## 5. Nonlinear weight-selection experiment
 
 The cited directory is
 `experiments/nonlinear_weight_selection/`.
@@ -415,7 +328,7 @@ still deliberately reads the published first n=1024 fit from `coupling/fits.csv`
 Changing sample counts creates a different experiment, not the paper result.
 See the included README and `separation.md` for the exact estimators and bounds.
 
-## 6. Current neural training comparison
+## 6. Neural training comparison
 
 Supplement Table `ce-conditional` and Supplement Figure `ce-training-variance` use the included
 `output/neural_training_comparison/combined_results.csv`.
@@ -460,3 +373,16 @@ Table aggregation does not refit models. The full-refit component p-values and
 the coordinate-ablation intermediate arrays were not retained; the available
 summaries and the commands for new runs are described above. Same-seed
 agreement checks reproducibility, not robustness to new samples.
+
+## Earlier analyses
+
+Older diagnostic and ablation scripts remain available but are not needed
+for the twelve cited figures. `train_sde.py` uses development defaults;
+use `reproduce.py sir-fit` for the paper's SIR settings.
+
+The older figure builder generates additional geometry, Nordic and country
+comparisons. Run it separately if those analyses are needed:
+
+```powershell
+.\.venv\Scripts\python.exe experiments/make_paper1_core_figures.py --out-dir output/earlier_figures
+```

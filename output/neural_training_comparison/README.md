@@ -1,6 +1,6 @@
 # Neural training variance comparison
 
-These files reproduce the paper's neural conditional-score comparison and
+These files supply the paper's neural conditional-score comparison and
 supplementary training-variance figure. The plug-in and tangent objectives
 use the same 12 training groups, normalization, initialization seeds and
 conditioning prefixes. Both are evaluated with tangent-standardized residuals
@@ -16,7 +16,7 @@ and the six-component centring--energy score.
 
 The nominal level is 5%; with 2,500 references the exact continuous-score
 rank target is 0.04998001. Means summarize these 12 fixed training groups.
-The simulation intervals measure error in their conditional score distributions,
+The simulation intervals measure simulation error in their conditional score distributions,
 not uncertainty across a population of future model fits. An interval containing
 the nominal level does not establish calibration.
 
@@ -40,7 +40,7 @@ power against alternatives or refit the SIR model.
 
 ## Reproduction
 
-From the repository root, rebuild the main table using only the included CSVs:
+From the repository root, calculate the supplementary table from the included CSV:
 
 ```powershell
 .\.venv\Scripts\python.exe reproduce.py table2
@@ -48,7 +48,7 @@ From the repository root, rebuild the main table using only the included CSVs:
 
 For score-level reanalysis, supply `output/ce_conditional_fit_pilot/` and
 `output/ce_conditional_tangent_fit/` from the matching bundle, or generate them
-using [section 6 of REPRODUCE.md](../../REPRODUCE.md#6-current-neural-training-comparison).
+using [section 6 of REPRODUCE.md](../../REPRODUCE.md#6-neural-training-comparison).
 Then run:
 
 ```powershell
@@ -56,6 +56,6 @@ Then run:
 .\.venv\Scripts\python.exe experiments/check_ce_training_calculation.py
 ```
 
-The comparison script supports both archived shared oracle files and the two
-complete output directories produced by fresh runs. It also generates
-`training_variance_comparison.png`; that generated figure is not included here.
+The comparison script reads either the archived shared oracle files or the
+two complete output directories from new runs. It also generates
+`training_variance_comparison.png`.

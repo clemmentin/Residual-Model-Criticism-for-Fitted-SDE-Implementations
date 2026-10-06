@@ -1,9 +1,9 @@
 # Residual Model Criticism for Fitted SDE Implementations
 
-Reproduction code for the paper, including simulations, residual diagnostics,
-figure builders and small result tables. Manuscript sources are not included.
-Some figures and SIR analyses require the separate data and model bundle
-described below.
+Code and small numerical results for the 29 September 2026 paper, with five
+main figures and seven supplementary figures. Manuscript sources are supplied
+separately. SIR analyses and the complete figure build require the data and
+model bundle described below.
 
 The main paper develops residual comparisons with a fixed fitted numerical
 implementation, studies propagation and weighting in a linear family, and
@@ -30,24 +30,20 @@ On Linux/macOS, replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`.
 
 ```powershell
 .\.venv\Scripts\python.exe reproduce.py tables        # Nonlinear and neural comparisons
-.\.venv\Scripts\python.exe reproduce.py figures       # Figures, including archived comparisons; requires the bundle
+.\.venv\Scripts\python.exe reproduce.py figures       # All 12 cited figures; requires the bundle
 .\.venv\Scripts\python.exe reproduce.py sir-settings  # Print the reported SIR settings
 .\.venv\Scripts\python.exe reproduce.py sir-fit       # Fit the SIR model; requires the data
 ```
 
-Tables are rebuilt from included per-fit estimates and written to
-`output/tables/`; this does not rerun the experiments. Figures go to
-`output/figures/`. Missing CZE/GRC residual paths are regenerated from saved
+Tables are calculated from the included per-fit results and written to
+`output/tables/`. Figures go to `output/figures/`. Figure 2 is copied from
+`assets/score_comparisons.pdf`; the other eleven figures are generated from
+numerical results. Missing CZE/GRC residual paths are regenerated from saved
 models and seeds, so the first figure run can take longer.
-The current paper cites five main figures and seven supplementary figures.
-Figure 2 is a conceptual diagram supplied in `assets/score_comparisons.pdf`;
-the figure command copies it to the output directory without simulation.
-The builder also retains three figures
-from earlier analyses; these are not cited in the current paper.
 
 SIR fitting writes to `output/sir_fit/` and reuses an existing fit there.
-Use `--out-dir output/fresh_run` for a fresh fit. Full simulation and neural
-training commands, seeds, and saved-output limitations are in
+Use `--out-dir output/fresh_run` for a new fit. Simulation and training
+commands, seeds, and limits of the saved results are in
 [REPRODUCE.md](REPRODUCE.md).
 
 The feedback extension in Supplementary Section S3.7 is self-contained:
@@ -57,7 +53,7 @@ The feedback extension in Supplementary Section S3.7 is self-contained:
 .\.venv\Scripts\python.exe experiments/feedback_weight_selection/joint_point_check.py
 ```
 
-The first command rebuilds selection bounds and replays the 16 final tests
+The first command recalculates selection bounds and replays the 16 final tests
 from included counts and seeds. The second rebuilds the supplementary
 two-parameter exclusion table. Outputs go to `output/feedback_weight_selection/`.
 See the experiment's [README](experiments/feedback_weight_selection/README.md)
@@ -70,11 +66,11 @@ Unpack the matching bundle's `cache/` and `models/` directories beside
 and simulation results. On Windows, use a short path such as `C:\repro\`.
 The source checkout alone cannot reproduce every result.
 
-The [data and model deposit](https://doi.org/10.5281/zenodo.22212995)
-is publicly available. The included tables and self-contained
-feedback study can be reproduced from this repository; analyses requiring
-the archived data or fitted models require downloading the separate bundle.
-See [DATA_SOURCES.md](DATA_SOURCES.md) for sources and reuse terms.
+The [data and model deposit](https://doi.org/10.5281/zenodo.22212995) is available
+online. Use the matching bundle for analyses that require the archived data
+or fitted models. The nonlinear
+and neural comparison tables and the feedback study use the small results
+included here. See [DATA_SOURCES.md](DATA_SOURCES.md) for sources and reuse terms.
 
 ## Files and documentation
 
@@ -86,7 +82,7 @@ See [DATA_SOURCES.md](DATA_SOURCES.md) for sources and reuse terms.
 - [Reproduction map](docs/REPRODUCTION_MAP.md): inputs and scripts for each figure and table.
 - [Settings](SETTINGS.md): reported settings and differences from the development defaults in `config.py`.
 
-`config1.py` only provides compatibility with archived pickle caches.
+`config1.py` lets Python read older saved data files (`.pkl`).
 
 ## Citation and licence
 
