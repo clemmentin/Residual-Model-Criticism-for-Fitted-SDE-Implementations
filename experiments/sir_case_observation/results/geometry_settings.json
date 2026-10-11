@@ -1,0 +1,7 @@
+{
+  "seed": 2026100801,
+  "domain": "unclipped (S,I) reconstruction, fixed pre-window reports and initial states",
+  "report_rounding": "seven-day mean rounded to two decimals, matching the archived fields",
+  "energy_identity": "Full-column-rank affine observation map L: (L e)'(L D L')^+(L e)=e'D^-1 e.",
+  "caveat": "Exact (S,log I) covariance may have curvature directions. Rank of the first derivative and rank of a nonlinear vector's covariance are different."
+}

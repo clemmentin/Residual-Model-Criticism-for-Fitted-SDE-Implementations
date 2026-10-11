@@ -1,0 +1,17 @@
+country,law,paths,counts_equal_to_source,latent_centers_equal_to_source,tangent_variances_equal_to_source,old_features_equal_to_source,old_scores_equal_to_source,new_moments_finite,new_variances_nonnegative,elapsed_seconds,old_ranks_equal_to_source
+CZE,pilot,2500,True,True,True,True,,True,True,574.362489200008,
+CZE,reference,1990,True,True,True,True,True,True,True,459.4342966000113,
+CZE,null,500,True,True,True,True,True,True,True,106.12997639999958,True
+CZE,sigma_times_1.25,500,True,True,True,True,True,True,True,121.71131319999404,True
+CZE,beta_plus_0.001,500,True,True,True,True,True,True,True,119.21818799999892,True
+CZE,beta_plus_0.005,500,True,True,True,True,True,True,True,65.35602279999875,True
+CZE,report_phi_times_1.5625,500,True,True,True,True,True,True,True,66.5761102999968,True
+CZE,observed,1,True,True,True,True,True,True,True,0.1360943000036059,
+GRC,pilot,2500,True,True,True,True,,True,True,323.64866099999927,
+GRC,reference,1990,True,True,True,True,True,True,True,254.6137302999996,
+GRC,null,500,True,True,True,True,True,True,True,64.73975839999912,True
+GRC,sigma_times_1.25,500,True,True,True,True,True,True,True,65.18336959999579,True
+GRC,beta_plus_0.001,500,True,True,True,True,True,True,True,64.02517940000689,True
+GRC,beta_plus_0.005,500,True,True,True,True,True,True,True,64.15663919999497,True
+GRC,report_phi_times_1.5625,500,True,True,True,True,True,True,True,64.00539400000707,True
+GRC,observed,1,True,True,True,True,True,True,True,0.13754969999718014,

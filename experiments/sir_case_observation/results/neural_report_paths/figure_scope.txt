@@ -1,0 +1,1 @@
+CZE and FIN were chosen for illustration after examining all six original windows. The shaded regions are pointwise fixed-model reference intervals, not simultaneous bands or intervals for fitted-parameter uncertainty. All six windows, all weighting variants and both feature-score transformations remain in the tables.

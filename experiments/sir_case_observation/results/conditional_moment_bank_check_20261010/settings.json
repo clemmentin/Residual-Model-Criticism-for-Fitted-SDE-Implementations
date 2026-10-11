@@ -1,0 +1,75 @@
+{
+  "seed": 2026101004,
+  "bank_seed": 2026101005,
+  "inner_draws": 256,
+  "inner_history_batch": 1,
+  "batch": 128,
+  "countries": [
+    "CZE",
+    "GRC"
+  ],
+  "windows": {
+    "CZE": "2021-01-01",
+    "GRC": "2021-01-01"
+  },
+  "mechanism_screen_countries": [
+    "CZE",
+    "GRC"
+  ],
+  "full6notassessed": true,
+  "reference_groups": 10,
+  "references_per_group": 199,
+  "targets_per_group": 50,
+  "independent_target_paths": 500,
+  "nominal_level": 0.05,
+  "critical_reference_order_from_largest": 10,
+  "rank_rule": "Use plus-one upper ranks with >= for ties. At the default 199 references, rejection at 5% requires a score strictly above the 10th-largest reference value in its group.",
+  "methods": [
+    "zero_input_tangent_floor_1",
+    "conditional_moments_floor_1"
+  ],
+  "statistics": [
+    "mean_energy",
+    "CE_IQR"
+  ],
+  "features": [
+    "residual_mean",
+    "residual_max_abs_cum",
+    "energy_mean",
+    "energy_max_abs_cum",
+    "energy_lag1"
+  ],
+  "targets": [
+    "null",
+    "sigma_times_1.25",
+    "beta_plus_0.001",
+    "beta_plus_0.005",
+    "report_phi_times_1.5625"
+  ],
+  "upper_tail_features": [
+    "residual_max_abs_cum",
+    "energy_max_abs_cum"
+  ],
+  "variance_floor": 1.0,
+  "report_amplitude": 1.0487318363048908,
+  "report_phi": 0.09669522641639018,
+  "model": "models\\country_cv\\corrected_20260714_fixednorm_matchedsolver\\neural_sde_sir_valFIN_baseline_recov28_frzgamma.eqx",
+  "inner_rule": "At each pre-report history, use the original null network and one fixed ordinary Gaussian bank. For each latent L set u=a*L and w=u+phi*u^2. Mean=mean(u), variance=mean(w)+mean((u-mean(u))^2). Residual=(B-mean)/sqrt(max(variance,1)). The original report phi is used even for histories generated under alternatives.",
+  "bank": "A second ordinary Gaussian bank: default_rng(bank_seed).standard_normal((inner_draws,7,n_substeps)). Shared by both countries and every pilot/reference/target/observed history, independent of the source bank and the original outer generation. Evaluate the common initial history once per country and reuse it.",
+  "generation": "No outer generation in this run. Replay every saved source count path, retaining its original centres, tangent variances, group assignment and initial state. The seed field records the original outer seed; it is not used to draw new outer noise here.",
+  "pilot": "Replay the same source 2500 original even-index pilot report paths. Preserve the old residual features exactly; recompute finite-bank conditional moments and new residual features, then recompute each method's pilot median/IQR. Only the new method's transform can change.",
+  "scoring": "Both rules use the same IQR maximum: two cumulative absolute maxima use upper departures and the other three features use absolute departures from their own pilot median. Upper-tail mean energy is a separate benchmark.",
+  "alternatives": "Original null; sigma multiplied by 1.25 including its Ito correction; beta increased by .001 or .005 in both state equations; report phi multiplied by 1.5625. Generation changes, but scoring always uses the fixed original null model and original report parameters.",
+  "intervals": "Pointwise approximate group-t intervals and paired method differences within this bank, conditional on the fixed source pilot paths and this bank. The original group assignment is unchanged. This run and its source share every outer path, so do not pool them as additional independent targets or groups. Two banks do not estimate general bank-to-bank uncertainty.",
+  "observed": "Rescore the identical source actual reports against the identical pooled source reference paths under the second bank. The resulting ranks remain retrospective and are not used to select a rule or a bank.",
+  "arrays": "Country/law files contain counts[path,report], latent_centers[path,report], tangent_variances[path,report], conditional_mean[path,report], conditional_variance[path,report], features[path,method,feature], scores[path,method,statistic]. Rank arrays use [target_law,group,target_path,method,statistic]. Pilot files also retain initial_history, initial_raw_state and initial_report.",
+  "scope": "Second independent inner-bank sensitivity check on the same outer experiment. All source target laws and both countries are retained by default. No refitting, new outer sample, manuscript change, or claim that finite-bank conditional moments are exact.",
+  "replay_source": "C:\\Users\\As\\PycharmProjects\\sde\\experiments\\sir_case_observation\\results\\conditional_moment_power_20261010",
+  "source_bank_seed": 2026101003,
+  "source_inner_draws": 256,
+  "new_outer_paths": 0,
+  "same_bank_implementation_check": false,
+  "shared_outer_paths_with_source": true,
+  "source_generation": "Original complete neural SIR -> NB report -> seven-day smoothing -> raw-state reconstruction procedure, with independent country/law streams using the original _country_seed(seed,country,'path-power-'+law). Both residual rules use the same generated counts and visited histories.",
+  "unchanged_checks": "For every saved dataset, counts, original centres, tangent variances and old-method features are checked against the source with exact array equality. Old-method scores and all old-method target ranks must also match exactly. New conditional means/variances and features must be finite, with nonnegative variance."
+}

@@ -1,0 +1,7 @@
+{
+  "reason": "Several observed energies fall below the central reference interval although absolute-median-distance global scores are not extreme; reference distributions are strongly right-skewed.",
+  "map": "Negative log of the plus-one pilot upper tail, or twice the smaller plus-one pilot tail, capped at one for two-sided features.",
+  "unchanged": "Fitted models, target windows, raw features, path banks, pilot/reference split and final maximum-score ranking.",
+  "scope": "Exploratory follow-up; not a preregistered replacement analysis or a new repeated-fit calibration claim.",
+  "example": "For X~Exp(1), the median is log(2). Even X=0 gives P(|X-log(2)|>=log(2))=1/4. Thus absolute distance from a median need not be sensitive to an extreme low tail."
+}

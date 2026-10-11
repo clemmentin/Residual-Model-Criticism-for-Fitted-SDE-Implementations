@@ -1,0 +1,5 @@
+period,model,reports,total_nll,mean_nll
+all_training_dates,persistence,1840,21048.97419701929,11.439659889684398
+all_training_dates,recent_growth,1840,21180.013154058004,11.51087671416196
+before_first_window,persistence,340,3219.7798493700284,9.469940733441259
+before_first_window,recent_growth,340,3123.611996855582,9.187094108398771

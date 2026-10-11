@@ -482,7 +482,7 @@ def make_motivation_figure() -> None:
     ax = axes[1, 1]
     ax.hist(evaluation_scores, bins=22, color=LIGHT_GREY, edgecolor="white")
     ax.axvline(observed_score, color=RED, linewidth=2.0)
-    ax.set_xlabel(r"global score $S_{\max}$")
+    ax.set_xlabel(r"global score $S_{\mathrm{ill}}$")
     ax.set_ylabel("reference paths")
     ax.set_title("(d) Matched simulation\nthe selected feature is atypical", loc="left")
     ax.text(

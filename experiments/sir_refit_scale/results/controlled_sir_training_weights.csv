@@ -1,0 +1,6 @@
+panel,training_protocol,training_n,calibration,target,method,replicates,rejections,rate,ci_low,ci_high
+a,I_training,64,fitted_reference,null,whitening,10000,7264,0.7264,0.7175766698275404,0.7350494557102173
+a,SI_training,64,fitted_reference,null,whitening,10000,520,0.052,0.0478178173985642,0.0565262451415619
+a,I_training,64,fitted_reference,null,regularised,10000,571,0.0571,0.0527199916019717,0.0618201541547735
+b,I_training,64,true_null_reference,weak_noise,whitening,10000,3501,0.3501,0.3408101307596198,0.359504991951909
+b,I_training,64,true_null_reference,weak_noise,regularised,10000,459,0.0459,0.0419698737173692,0.0501788736028792

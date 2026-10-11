@@ -1,0 +1,9 @@
+country,model,method,observed_floored_reports,reference_floored_report_fraction,reference_paths_with_floor
+CZE,poisson,report_only_floor_1,0,0.0,0.0
+CZE,poisson,report_only_floor_100,0,0.0,0.0
+CZE,poisson,tangent_floor_1,0,0.0,0.0
+CZE,poisson,tangent_floor_100,0,0.0,0.0
+CZE,NB_early_observation_fit,report_only_floor_1,0,0.0,0.0
+CZE,NB_early_observation_fit,report_only_floor_100,0,0.0,0.0
+CZE,NB_early_observation_fit,tangent_floor_1,0,0.0,0.0
+CZE,NB_early_observation_fit,tangent_floor_100,0,0.0,0.0

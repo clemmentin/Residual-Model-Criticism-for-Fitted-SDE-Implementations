@@ -1,0 +1,7 @@
+{
+  "maximum_pair_total": 7022,
+  "transfers_reduced_to_preserve_nonnegativity": 0,
+  "total_transfer_pairs": 512,
+  "report_energy_invariant_under_pair_reversal": true,
+  "no_decay_log_scores_invariant_under_transfer": true
+}

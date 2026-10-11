@@ -1,0 +1,11 @@
+{
+  "seed": 2026100819,
+  "randomizations": 4,
+  "source": "Dunn and Smyth (1996), Randomized quantile residuals, https://gksmyth.github.io/pubs/residual.pdf, sections 3 and 4.",
+  "definition": "Q=Phi^-1(F(C-1|history)+U*Pr(C|history)), with independent U~Uniform(0,1). Use the fitted conditional NB law.",
+  "fixed": "Existing fitted parameters, windows, observed reports, conditional means, reference count banks, even/odd pilot/reference split, and mean/energy/lag-one-energy-correlation features.",
+  "comparisons": "Retain both the original absolute-median feature score and the same exploratory equal-tail feature score for both residual transformations.",
+  "primary_randomization": 0,
+  "additional_randomizations": "Three further independent realizations measure sensitivity to discrete randomization. Do not select the smallest reference rank or treat their minimum as a calibrated statistic.",
+  "scope": "This changes the residual transformation using the entire conditional distribution. It does not isolate covariance weighting, erase fitted-model uncertainty, or calibrate model selection."
+}

@@ -1,0 +1,20 @@
+{
+  "inverse_innovation_max_error": 1.5396794950106596e-11,
+  "jacobian_relative_error": 7.769958676462352e-09,
+  "derivative_checks": [
+    {
+      "beta": 0.195,
+      "score_relative_error": 3.889866215294829e-08,
+      "information_relative_error": 3.800216818243931e-08
+    },
+    {
+      "beta": 0.205,
+      "score_relative_error": 1.4687697948987168e-08,
+      "information_relative_error": 1.4877344536902175e-08
+    }
+  ],
+  "checked_fit_stationarity_max": 4.661908764322401e-06,
+  "original_scalar_fit_max_difference": 0.0,
+  "all_fit_stationarity_max": 9.520860369871498e-06,
+  "failed_or_discarded_fits": 0
+}

@@ -1,0 +1,8 @@
+{
+  "source": "Existing six-country path banks and the same 48 one-day anchor seeds.",
+  "self_comparison": "Even-index paths as targets; odd original paths as independent references; upper mean-energy ranks at 0.05. Shared reference bank; no repeated fits.",
+  "algebra": "Exact decomposition of remaining S residual into center mismatch, scaled log-I residual, exponential remainder and reconstruction-identity error.",
+  "forward_reconstruction": "Daily nonnegative S loss as case fraction; I_next=exp(-1/28)*I_current+case_fraction. Preserve S. Recompute controls and scores on transformed histories.",
+  "omitted": "No reporting noise, delay, seven-day smoothing, refit, or observation-model calibration.",
+  "scope": "Separate consequences of the reconstruction relation from the unspecified law of daily cases; do not interpret either transformed bank as a validated replacement null law."
+}

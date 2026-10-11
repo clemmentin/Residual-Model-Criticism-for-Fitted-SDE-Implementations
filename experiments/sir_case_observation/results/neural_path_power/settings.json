@@ -1,0 +1,51 @@
+{
+  "seed": 2026100841,
+  "countries": [
+    "CZE",
+    "GRC",
+    "MDA",
+    "FIN",
+    "NOR",
+    "SWE"
+  ],
+  "windows": {
+    "CZE": "2021-01-01",
+    "GRC": "2021-01-01",
+    "MDA": "2022-08-08",
+    "FIN": "2022-04-02",
+    "NOR": "2022-06-04",
+    "SWE": "2022-06-04"
+  },
+  "reference_groups": 100,
+  "references_per_group": 499,
+  "targets_per_group": 50,
+  "independent_target_paths": 5000,
+  "batch": 128,
+  "methods": [
+    "report_only_floor_1",
+    "tangent_floor_1",
+    "report_only_floor_100",
+    "tangent_floor_100"
+  ],
+  "statistics": [
+    "mean_energy",
+    "CE_median_distance",
+    "CE_equal_tail"
+  ],
+  "targets": [
+    "null",
+    "sigma_times_1.25",
+    "beta_plus_0.001",
+    "beta_plus_0.005",
+    "report_phi_times_1.5625"
+  ],
+  "report_amplitude": 1.0487318363048908,
+  "report_phi": 0.09669522641639018,
+  "pilot": "For each country and weighting rule, use only even paths from the 5000-path independent neural_report_paths NB_early_observation_fit run to fix feature transformations. All power references and targets are fresh direct simulations.",
+  "comparisons": "Each group has its own independent reference bank and target paths. Methods and statistics share the same reports within each group. Targets within a group share its reference threshold, so uncertainty is calculated from independent group means, not from every target as if thresholds were independent.",
+  "generation": "The complete seven-day SIR forecast -> NB report -> seven-day smoothing -> raw-state reconstruction -> next forecast procedure. Score every path at its own visited reconstructed histories using the original fitted dynamics and reporting variance.",
+  "alternatives": "Multiply latent sigma by 1.25 with its Ito correction; add .001 or .005 to beta in both drift equations; or multiply reporting phi by 1.5625. Keep removal rate and observation amplitude fixed.",
+  "beta_choices": "The smaller beta increment is added before inspecting complete-path power because .005 already produced large mean changes in the preceding single-report experiment. Keep both increments in the results.",
+  "intervals": "Approximate 95% group-t intervals conditional on the fixed independent feature pilot. For zero empirical group variance, keep a conservative bounded-event uncertainty interval instead of a zero-width interval.",
+  "scope": "Power and null rejection under fixed generating coefficients. No repeated neural or observation-layer fitting; not measured power for the actual six data sets. Mean-energy and five-feature global statistics are reported separately."
+}

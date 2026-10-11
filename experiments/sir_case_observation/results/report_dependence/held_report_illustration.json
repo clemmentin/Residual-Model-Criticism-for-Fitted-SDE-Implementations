@@ -1,0 +1,9 @@
+{
+  "seed": 2026100823,
+  "independent_weeks": 200000,
+  "daily_points": 1400000,
+  "weekly_energy_lag1": -0.001293505030393415,
+  "repeated_daily_energy_lag1": 0.8569582242019099,
+  "stationarized_population_daily_lag1": 0.8571428571428571,
+  "explanation": "With an independent uniformly random weekday phase, adjacent daily errors are from the same report with probability 6/7 and independent reports with probability 1/7. Their squared-value correlation is therefore 6/7. Once a report is known, repeating its error does not create fresh daily innovations."
+}

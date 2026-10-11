@@ -1,0 +1,32 @@
+{
+  "seed": 2026100805,
+  "paths": 5000,
+  "training_countries": [
+    "DEU",
+    "FRA",
+    "ITA",
+    "ESP",
+    "NLD",
+    "BEL",
+    "AUT",
+    "CHE",
+    "GBR"
+  ],
+  "target_windows": {
+    "CZE": "2021-01-01",
+    "GRC": "2021-01-01",
+    "MDA": "2022-08-08",
+    "FIN": "2022-04-02",
+    "NOR": "2022-06-04",
+    "SWE": "2022-06-04"
+  },
+  "model_checkpoint": "models\\country_cv\\corrected_20260714_fixednorm_matchedsolver\\neural_sde_sir_valFIN_baseline_recov28_frzgamma.eqx",
+  "report_law": "On Sundays draw an NB report with mean amplitude*base and variance mean+phi*mean^2. Other raw report days are zero. Seven-day smoothed rate is round(report/7,2).",
+  "sir_base": "Seven times the fixed SIR zero-noise one-day loss of S from Saturday history, times population, plus one case.",
+  "persistence_base": "Previous Sunday's reported cases plus one case.",
+  "one_case_offset": "Fixed before fitting, permits positive reports after a zero mean or previous zero report; it is part of both working model definitions.",
+  "fitting": "Two NB likelihood parameters per model on the same available original-nine-country weekly reports. Retained neural parameters are unchanged; missing weekly targets or predecessors are omitted rather than imputed.",
+  "reconstruction": "Same 28-day I recursion and cumulative S as observed proxies. Keep the unbounded accumulator for the next update; clip only the state supplied to normalization and the predictor, as in sir_data.py. Saturday prediction uses only states preceding the new report.",
+  "scoring": "Three weekly-report features: mean standardized residual, mean energy, lag-one energy correlation. Separately reuse the six original infection-residual features against the new report-generated reference law.",
+  "scope": "Exploratory new working report models, not a refit or validation of a latent neural SDE. Reference ranks condition on fitted parameters; repeated-fit calibration is not established."
+}

@@ -1,0 +1,13 @@
+phi,law,paths,latent_clip_paths,reconstructed_clip_paths
+0.0,reference,2495000,0,0
+0.0,null,5000,0,0
+0.0,volatility_increase,5000,0,0
+0.0,infection_rate_increase,5000,0,0
+0.096,reference,2495000,0,0
+0.096,null,5000,0,0
+0.096,volatility_increase,5000,0,0
+0.096,infection_rate_increase,5000,0,0
+0.164,reference,2495000,0,0
+0.164,null,5000,0,0
+0.164,volatility_increase,5000,0,0
+0.164,infection_rate_increase,5000,0,0

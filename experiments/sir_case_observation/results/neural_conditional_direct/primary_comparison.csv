@@ -1,0 +1,5 @@
+target,common_count_scale,full_report_variance,report_variance_at_mean,tangent_report_variance
+SIR_beta_plus_0.005,0.2501,0.6046,0.6209,0.6013
+SIR_sigma_times_1.25,0.0605,0.0844,0.0911,0.084
+common_report_variance_times_1.5625,0.1173,0.1606,0.1408,0.1615
+null,0.0526,0.0536,0.051,0.0537

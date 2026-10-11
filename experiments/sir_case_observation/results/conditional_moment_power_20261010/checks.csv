@@ -1,0 +1,13 @@
+country,law,paths,latent_forecasts_with_clipping,reconstructed_sundays_with_clipping,elapsed_seconds
+CZE,reference,1990,0,0,389.4810837999976
+CZE,null,500,0,0,85.05283939999936
+CZE,sigma_times_1.25,500,0,0,94.84478510000918
+CZE,beta_plus_0.001,500,0,0,93.89911920001032
+CZE,beta_plus_0.005,500,0,0,92.77122300000337
+CZE,report_phi_times_1.5625,500,0,0,95.34693690000859
+GRC,reference,1990,0,0,340.47478400000546
+GRC,null,500,0,0,95.06552830000874
+GRC,sigma_times_1.25,500,0,0,94.68824529999983
+GRC,beta_plus_0.001,500,0,0,95.70468450000044
+GRC,beta_plus_0.005,500,0,0,96.4489859000023
+GRC,report_phi_times_1.5625,500,0,0,94.63292010000441

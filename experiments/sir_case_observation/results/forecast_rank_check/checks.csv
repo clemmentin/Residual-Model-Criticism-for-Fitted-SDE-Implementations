@@ -1,0 +1,4 @@
+law,repetitions,reports,conditional_references,mean_normal_residual,mean_normal_energy,pooled_adjacent_residual_correlation,conditional_rank_has_ties_fraction,two_sided_mean_rejection,two_sided_energy_rejection
+deterministic_zero,20000,9,99,0.003165266975414627,1.004145272946597,-0.00023629634080119463,1.0,0.04965,0.0509
+low_count_poisson,20000,9,99,-0.005483843825518213,1.0023680101372128,0.002200493299376077,0.9955888888888889,0.0485,0.05455
+adaptive_NB,20000,9,99,-0.004091464656824325,0.9984034631253542,0.00433742166720902,0.6017611111111111,0.05125,0.0483

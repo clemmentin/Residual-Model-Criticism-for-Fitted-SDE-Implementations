@@ -1,0 +1,22 @@
+{
+  "seed": 2026100826,
+  "countries": [
+    "CZE"
+  ],
+  "windows": {
+    "CZE": "2021-01-01"
+  },
+  "conditional_references": 511,
+  "batch": 128,
+  "auxiliary_randomizations": 4,
+  "feature_reference_paths": 10000,
+  "model_checkpoint": "models\\country_cv\\corrected_20260714_fixednorm_matchedsolver\\neural_sde_sir_valFIN_baseline_recov28_frzgamma.eqx",
+  "start": "Previous Sunday, seven days before each recorded target report; use its reconstructed proxy and existing 20-state control history.",
+  "latent_forecast": "Reuse the original projected Euler implementation, ten substeps each day, updating controls from the simulated latent history each day. Forecast seven days.",
+  "reporting": "Draw Poisson(population * max(S_start-S_end,0)) at the next Sunday. No additional offset, amplitude or observation dispersion is fitted.",
+  "reset": "Between forecasts maintain the archived seven-day smoothed report and reconstruction. At the next Sunday start from the report-reconstructed proxy/history, discarding the latent forecast endpoint. This defines a new observation/reset law around the unchanged fitted network.",
+  "tangent": "Differentiate the full seven-day forecast intensity with respect to all 70 standard Gaussian inputs at zero; include feedback through updated controls and projections.",
+  "moments": "For each recorded history estimate E(rate), Var(rate), and E(rate)+Var(rate) from the conditional ensemble. These are pointwise forecast moments, not a joint reference simulation conditioned on all future observed histories.",
+  "ranks": "Rank each observed integer count among M conditional simulated reports, randomly order ties, and independently randomize inside its 1/(M+1) cell. Under the specified fixed model these sequential probabilities are independent uniform variables conditional on the initial information; transform by the standard normal quantile.",
+  "scope": "Exploratory observation-model extension of the existing fitted checkpoint. This does not refit the neural SDE, reproduce its original state-native null, establish repeated-fit calibration, or estimate real-data power."
+}

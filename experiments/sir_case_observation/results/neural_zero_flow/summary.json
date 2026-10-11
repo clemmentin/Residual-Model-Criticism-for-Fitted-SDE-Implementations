@@ -1,0 +1,19 @@
+{
+  "country": "NLD",
+  "report_date": "2023-11-05",
+  "observed_report": 920,
+  "previous_reports": [
+    346,
+    0,
+    0
+  ],
+  "zero_noise_intensity": 0.0,
+  "tangent_latent_variance": 0.0,
+  "simulated_intensity_mean": 0.40914495273128704,
+  "simulated_intensity_variance": 2.23884787782705,
+  "zero_intensity_fraction": 0.826171875,
+  "maximum_simulated_intensity": 37.13312422930694,
+  "maximum_path_replay_absolute_error": 0.0,
+  "first_positive_selected_ray_multiplier": 0.35000000000000003,
+  "scope": "Post-fit numerical explanation of a selected training report. The displayed ray is selected because it produced the largest intensity among 4096 draws; it is not a typical path or a probability calculation. A zero tangent in a clipped neural rate is an approximation issue, not evidence of statistical fitting-error amplification by a small covariance eigenvalue."
+}

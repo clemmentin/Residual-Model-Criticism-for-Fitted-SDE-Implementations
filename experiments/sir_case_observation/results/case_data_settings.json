@@ -1,0 +1,24 @@
+{
+  "analysis_date": "2026-10-08",
+  "source": "cache/owid_covid_data.csv",
+  "windows": {
+    "CZE": "2021-01-01",
+    "GRC": "2021-01-01",
+    "MDA": "2022-08-08",
+    "FIN": "2022-04-02",
+    "NOR": "2022-06-04",
+    "SWE": "2022-06-04"
+  },
+  "training_countries": [
+    "DEU",
+    "FRA",
+    "ITA",
+    "ESP",
+    "NLD",
+    "BEL",
+    "AUT",
+    "CHE",
+    "GBR"
+  ],
+  "audit": "Compare the stored smoothed incidence with trailing seven-day raw-case means; report raw reporting patterns without redistributing counts."
+}

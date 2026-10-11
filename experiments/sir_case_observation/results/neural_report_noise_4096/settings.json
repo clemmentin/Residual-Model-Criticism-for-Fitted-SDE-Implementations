@@ -1,0 +1,41 @@
+{
+  "seed": 2026100829,
+  "training_intensities_per_report": 4096,
+  "batch": 128,
+  "training_countries": [
+    "DEU",
+    "FRA",
+    "ITA",
+    "ESP",
+    "NLD",
+    "BEL",
+    "AUT",
+    "CHE",
+    "GBR"
+  ],
+  "windows": {
+    "CZE": "2021-01-01",
+    "GRC": "2021-01-01",
+    "MDA": "2022-08-08",
+    "FIN": "2022-04-02",
+    "NOR": "2022-06-04",
+    "SWE": "2022-06-04"
+  },
+  "model_checkpoint": "models\\country_cv\\corrected_20260714_fixednorm_matchedsolver\\neural_sde_sir_valFIN_baseline_recov28_frzgamma.eqx",
+  "observation_law": "C|L ~ NB(mean=a*L, variance=a*L+phi*(a*L)^2), where L is the fixed neural SIR seven-day susceptible loss times population. No count offset is added.",
+  "fitting": "Maximize the conditional report mixture likelihood using a fixed Monte Carlo intensity bank. Fit only log amplitude and log report dispersion. Preserve all available reports, including zero reports and poor predictions; omit only missing preceding-Sunday histories.",
+  "parameter_bounds_log": [
+    [
+      -5,
+      5
+    ],
+    [
+      -12,
+      4
+    ]
+  ],
+  "periods": "All original training-country report dates, and observation-coefficient fitting restricted to dates before 2021-01-01. The neural checkpoint always uses its original training scope, including later dates; the latter fit is not fully chronological validation.",
+  "numerical_check": "Refit each period using the two halves of the same latent simulation bank to assess finite integration effects. These are not independent data fits or confidence intervals.",
+  "target_evaluation": "Reuse the 9,999 saved latent intensity draws at each actual target history, with fresh NB observations. Apply the same randomized sequential rank residuals and three fixed features as neural_weekly_forecast.py.",
+  "scope": "A new two-parameter observation layer around an unchanged fitted network. The dispersion can absorb errors in forecast means and unmodeled reporting; it is not identified as biological or pure measurement noise. Fitting effects and model selection are not removed by conditional reference simulation."
+}

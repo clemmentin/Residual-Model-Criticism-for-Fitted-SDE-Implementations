@@ -1,0 +1,7 @@
+target,comparator,propagated_minus_comparator,ci_low,ci_high
+null,fixed_report_scale,0.0032,-0.003724224821673268,0.010124224821673269
+null,reporting_variance_only,0.0028,-0.0032729492434650513,0.008872949243465052
+volatility_increase,fixed_report_scale,0.0516,0.04192777066520541,0.06127222933479459
+volatility_increase,reporting_variance_only,0.0338,0.024918016301181067,0.042681983698818926
+infection_rate_increase,fixed_report_scale,-0.0376,-0.050934700550239326,-0.024265299449760677
+infection_rate_increase,reporting_variance_only,-0.0096,-0.021423340894467235,0.002223340894467237

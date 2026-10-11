@@ -1,0 +1,7 @@
+{
+  "transformation": "Keep simulated I and initial S; set S_next=S_current-(I_next-exp(-1/28)*I_current), then clip S to original bounds.",
+  "scoring": "Recompute controls, zero-noise predictions and tangent covariances on each edited path.",
+  "unchanged": "I values, model parameters, pre-window history, score definitions, even/odd split",
+  "scope": "Explanatory transformation of already-saved simulations; not a complete observation model or calibrated replacement reference law.",
+  "negative_incidence": "Counted and reported; no paths are dropped. Negative values would prevent interpreting the inverse map as nonnegative case counts."
+}

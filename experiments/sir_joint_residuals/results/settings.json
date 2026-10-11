@@ -1,0 +1,42 @@
+{
+  "countries": [
+    "CZE",
+    "GRC",
+    "MDA",
+    "FIN",
+    "NOR",
+    "SWE"
+  ],
+  "windows": {
+    "CZE": "2021-01-01",
+    "GRC": "2021-01-01",
+    "MDA": "2022-08-08",
+    "FIN": "2022-04-02",
+    "NOR": "2022-06-04",
+    "SWE": "2022-06-04"
+  },
+  "horizon": 60,
+  "paths": 5000,
+  "batch": 250,
+  "seed": 2026100711,
+  "direct_mc": 8192,
+  "model": "models\\country_cv\\corrected_20260714_fixednorm_matchedsolver\\neural_sde_sir_valFIN_baseline_recov28_frzgamma.eqx",
+  "covariance": "existing projected tangent recursion, float64 evaluation",
+  "weak_direction": "r_S - C_SI/C_II * r_I in training-normalized coordinates",
+  "numerical_variance_floor": "1e-12 times C_II for the remaining S direction",
+  "fixed_weights": "identity matrix in the existing training-normalized coordinates",
+  "ridge_values": [
+    1e-08,
+    1e-06,
+    0.0001,
+    0.01
+  ],
+  "ridge_rule": "replace remaining S variance v by v + lambda*C_II; keep I contribution",
+  "comparison": "paired paths; even pilot, odd reference; centered mean energy and existing six features per direction",
+  "status": "exploratory reanalysis of existing windows; no repeated-fit calibration",
+  "versions": {
+    "jax": "0.9.0.1",
+    "numpy": "2.4.2",
+    "equinox": "0.13.4"
+  }
+}

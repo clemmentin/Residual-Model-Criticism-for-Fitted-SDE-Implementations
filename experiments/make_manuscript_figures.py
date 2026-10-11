@@ -498,7 +498,7 @@ def neural_matching_figure() -> None:
             ax.set(xlim=(-.3, 1.3), ylim=(0, upper), ylabel=ylabel,
                    xticks=[0, 1], xticklabels=["Plug-in", "Tangent"])
             ax.set_title(f"({chr(97 + 2*i + j)}) {n} training paths", loc="left")
-            ax.set_xlabel("Training variance")
+            ax.set_xlabel("Variance used in loss")
             ax.grid(axis="y", color=GRID, lw=.4, zorder=0)
     fig.subplots_adjust(left=.10, right=.99, bottom=.11, top=.94,
                         wspace=.33, hspace=.57)
@@ -652,6 +652,7 @@ def feedback_weight_figure() -> None:
         ax.set_title(title, loc="left", pad=10)
         ax.grid(axis="x", color=GRID, lw=.4, zorder=0)
         ax.set_axisbelow(True)
+    axes[0].set_xlabel("Absolute probability difference")
     axes[0].set_yticklabels(labels)
     axes[1].tick_params(axis="y", left=False, labelleft=False)
     fig.subplots_adjust(left=.26, right=.98, bottom=.20, top=.85, wspace=.30)

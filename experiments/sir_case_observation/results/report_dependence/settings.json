@@ -1,0 +1,7 @@
+{
+  "unchanged": "Observed daily I residuals, lag definitions, component score and even/odd pilot/reference split.",
+  "changed": "Reference law: original state-space SDE paths, or already saved weekly-report paths after the archived-data reconstruction.",
+  "scope": "A descriptive reference-law comparison, not an isolated causal effect of smoothing and not a repeated-fit calibration claim. The weekly-innovation check uses an independent grid of report times; its finite-window sample correlation is not equated with a daily lag correlation.",
+  "separate_illustration": "The held-report construction is deliberately elementary and is not asserted to equal the old neural daily residual formula.",
+  "weekday_energy": "Partition the same original I residuals and original SDE references by the archived Sunday report dates. Component reference ranks are descriptive and not adjusted over countries or date groups; no new global test is defined."
+}

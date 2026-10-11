@@ -1,0 +1,67 @@
+{
+  "seed": 2026101004,
+  "bank_seed": 2026101003,
+  "inner_draws": 256,
+  "inner_history_batch": 1,
+  "batch": 128,
+  "countries": [
+    "CZE",
+    "GRC"
+  ],
+  "windows": {
+    "CZE": "2021-01-01",
+    "GRC": "2021-01-01"
+  },
+  "mechanism_screen_countries": [
+    "CZE",
+    "GRC"
+  ],
+  "full6notassessed": true,
+  "reference_groups": 10,
+  "references_per_group": 199,
+  "targets_per_group": 50,
+  "independent_target_paths": 500,
+  "nominal_level": 0.05,
+  "critical_reference_order_from_largest": 10,
+  "rank_rule": "Use plus-one upper ranks with >= for ties. At the default 199 references, rejection at 5% requires a score strictly above the 10th-largest reference value in its group.",
+  "methods": [
+    "zero_input_tangent_floor_1",
+    "conditional_moments_floor_1"
+  ],
+  "statistics": [
+    "mean_energy",
+    "CE_IQR"
+  ],
+  "features": [
+    "residual_mean",
+    "residual_max_abs_cum",
+    "energy_mean",
+    "energy_max_abs_cum",
+    "energy_lag1"
+  ],
+  "targets": [
+    "null",
+    "sigma_times_1.25",
+    "beta_plus_0.001",
+    "beta_plus_0.005",
+    "report_phi_times_1.5625"
+  ],
+  "upper_tail_features": [
+    "residual_max_abs_cum",
+    "energy_max_abs_cum"
+  ],
+  "variance_floor": 1.0,
+  "report_amplitude": 1.0487318363048908,
+  "report_phi": 0.09669522641639018,
+  "model": "models\\country_cv\\corrected_20260714_fixednorm_matchedsolver\\neural_sde_sir_valFIN_baseline_recov28_frzgamma.eqx",
+  "inner_rule": "At each pre-report history, use the original null network and one fixed ordinary Gaussian bank. For each latent L set u=a*L and w=u+phi*u^2. Mean=mean(u), variance=mean(w)+mean((u-mean(u))^2). Residual=(B-mean)/sqrt(max(variance,1)). The original report phi is used even for histories generated under alternatives.",
+  "bank": "default_rng(bank_seed).standard_normal((inner_draws,7,n_substeps)); this agrees with prefixes of the probe bank. It is independent of outer generation, shared by all histories and saved in gaussian_bank.npz. The initial history moments are evaluated once per country and reused; there is no general history cache.",
+  "generation": "Original complete neural SIR -> NB report -> seven-day smoothing -> raw-state reconstruction procedure, with independent country/law streams using the original _country_seed(seed,country,'path-power-'+law). Both residual rules use the same generated counts and visited histories.",
+  "pilot": "Reuse only even paths from each original 5000-path neural_report_paths NB_early_observation_fit sample. Reconstruct every visited history, recompute finite-bank means/variances and all five features, and estimate a separate pilot median/IQR for each residual rule from the same 2500 paths.",
+  "scoring": "Both rules use the same IQR maximum: two cumulative absolute maxima use upper departures and the other three features use absolute departures from their own pilot median. Upper-tail mean energy is a separate benchmark.",
+  "alternatives": "Original null; sigma multiplied by 1.25 including its Ito correction; beta increased by .001 or .005 in both state equations; report phi multiplied by 1.5625. Generation changes, but scoring always uses the fixed original null model and original report parameters.",
+  "intervals": "Pointwise approximate group-t intervals and paired group differences, conditional on both the fixed original pilot paths and the fixed inner Gaussian bank. Reuse the original nonzero bounded-event interval when group variance is zero. The default ten groups support an initial mechanism comparison; these intervals exclude inner-bank and model-fitting variability.",
+  "observed": "Apply both rules to the saved actual reports and compare scores with pooled fresh reference scores. The previously inspected windows give retrospective descriptive comparisons, not new validation or measured power. Do not use their ranks to choose the residual rule.",
+  "arrays": "Country/law files contain counts[path,report], latent_centers[path,report], tangent_variances[path,report], conditional_mean[path,report], conditional_variance[path,report], features[path,method,feature], scores[path,method,statistic]. Rank arrays use [target_law,group,target_path,method,statistic]. Pilot files also retain initial_history, initial_raw_state and initial_report.",
+  "scope": "Exploratory full-path mechanism comparison of two fixed residual rules at the specified histories. The default CZE/GRC choice targets the two already located approximation problems and does not assess all six countries. Finite-bank moments may miss rare flow and still reach the floor. No refitting, correction of fitted-law error, or claim of exact conditional moments."
+}

@@ -1,0 +1,29 @@
+{
+  "seed": 2026100815,
+  "repetitions": 5000,
+  "references": 499,
+  "weeks": 9,
+  "batch": 32,
+  "report_dispersion": [
+    0.0,
+    0.096,
+    0.164
+  ],
+  "methods": [
+    "fixed_report_scale",
+    "reporting_variance_only",
+    "propagated_and_reporting_variance"
+  ],
+  "targets": [
+    "null",
+    "volatility_increase",
+    "infection_rate_increase"
+  ],
+  "center": "Same conditional report mean for all methods; all generating and scoring SIR coefficients known.",
+  "law": "Given SIR intensity L, draw NB(mean=L, variance=L+phi*L^2), with Poisson as phi=0. Then repeat the identical smoothed-report state reconstruction and weekly reset.",
+  "total_moments": "If mu=E(L) and v=Var(L), total report variance is mu+phi*mu^2+(1+phi)*v.",
+  "comparator": "The simple report scale freezes latent intensity at its conditional mean: mu+phi*mu^2. Full weighting adds (1+phi)*v. This simple plug-in scale is not E[Var(C|L)], which would also contain phi*v.",
+  "choice": "Nonzero dispersions .096 and .164 are rounded from the initial observation-layer fits using original training countries. They are fixed before this power comparison and do not change with later numerical refinements of those fits.",
+  "scope": "Known-parameter sensitivity of the earlier controlled mechanism experiment to extra observation noise. It is not the neural model, a real-data power estimate, or repeated-fit calibration.",
+  "paired_intervals": "Conservative 95% bounds from two 97.5% exact binomial intervals for discordant-event probabilities; retain uncertainty when sampled decisions coincide."
+}

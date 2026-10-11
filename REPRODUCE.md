@@ -3,6 +3,10 @@
 Run all commands from the repository root with Python 3.12. These instructions
 cover the 29 September 2026 paper, with five main and seven supplementary figures.
 
+For the additional experiments in the 8 October working manuscript, follow
+[REPRODUCE_20261008.md](docs/REPRODUCE_20261008.md). It uses the same archived
+data and model and lists the order for regenerating the new simulated arrays.
+
 On Linux/macOS, replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`
 and use forward slashes in paths.
 
@@ -375,6 +379,15 @@ summaries and the commands for new runs are described above. Same-seed
 agreement checks reproducibility, not robustness to new samples.
 
 ## Earlier analyses
+
+The October supplement keeps the model definitions, selection history and
+key state-diagnostic results. Section S7 includes four earlier state plots:
+`supp_figure_S5.pdf` (country energy patterns), `supp_figure_S6.pdf`
+(additional windows), `supp_figure_S7.pdf` (Nordic window comparisons)
+and `supp_figure_S8.pdf` (the earlier MDA state comparison). Their saved
+files remain under `output/earlier_figures/`; copies are included in the
+current manuscript's figure directory and arXiv package. Figure S6 shows
+only the window comparison; its lower panels are shown separately in S8.
 
 Older diagnostic and ablation scripts remain available but are not needed
 for the twelve cited figures. `train_sde.py` uses development defaults;

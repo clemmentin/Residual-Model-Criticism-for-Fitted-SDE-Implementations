@@ -1,0 +1,9 @@
+country,method,statistic,score,pooled_reference_paths,retrospective_reference_rank
+CZE,zero_input_tangent_floor_1,mean_energy,0.6346493398384245,1990,0.724761426418885
+CZE,zero_input_tangent_floor_1,CE_IQR,2.1250942729117575,1990,0.08890005022601707
+CZE,conditional_moments_floor_1,mean_energy,0.6282201712946998,1990,0.7307885484681065
+CZE,conditional_moments_floor_1,CE_IQR,2.0646497066350404,1990,0.08689100954294325
+GRC,zero_input_tangent_floor_1,mean_energy,0.6159881947050192,1990,0.7232546459065796
+GRC,zero_input_tangent_floor_1,CE_IQR,1.2347365873252403,1990,0.3164239075841286
+GRC,conditional_moments_floor_1,mean_energy,0.6050409013371092,1990,0.7338021094927172
+GRC,conditional_moments_floor_1,CE_IQR,1.1753153889340464,1990,0.3319939728779508

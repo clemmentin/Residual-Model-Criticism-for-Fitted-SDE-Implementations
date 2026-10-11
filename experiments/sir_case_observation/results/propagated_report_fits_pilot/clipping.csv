@@ -1,0 +1,11 @@
+training_reports,law,paths,latent_clip_paths,reconstructed_sunday_clip_paths
+64,fitted_reference,12672,0,0
+64,true_parameter_reference,12672,0,0
+64,null,128,0,0
+64,volatility_increase,128,0,0
+64,infection_rate_increase,128,0,0
+512,fitted_reference,12672,0,0
+512,true_parameter_reference,12672,0,0
+512,null,128,0,0
+512,volatility_increase,128,0,0
+512,infection_rate_increase,128,0,0

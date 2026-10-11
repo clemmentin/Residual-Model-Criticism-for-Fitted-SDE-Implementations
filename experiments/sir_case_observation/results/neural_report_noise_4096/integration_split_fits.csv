@@ -1,0 +1,5 @@
+period,simulation_half,amplitude,phi,average_negative_log_likelihood,training_reports,intensity_simulations_per_report,average_gradient_max_abs,gradient_check_max_abs,amplitude_at_bound,phi_at_bound,optimization_message
+all_training_dates,1,0.9986918026289375,0.13479517726021745,10.179315384854457,1832,2048,6.955840897507034e-07,3.1629836874658146e-08,False,False,CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+all_training_dates,2,1.0086424565346543,0.1557617605283329,10.242798772428065,1832,2048,1.6443244644592563e-06,3.170531054363934e-08,False,False,CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH
+observation_fit_before_first_window,1,1.048751847596027,0.09668930443212231,9.564282309393521,332,2048,1.5874731760785061e-15,6.493317377676e-07,False,False,L-BFGS-B followed by score-equation refinement; average score below 1e-6
+observation_fit_before_first_window,2,1.048695816166693,0.09672592175225303,9.564180799701482,332,2048,1.7662908351452238e-09,6.494142746893417e-07,False,False,CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL

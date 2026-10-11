@@ -1,0 +1,37 @@
+{
+  "seed": 2026100813,
+  "repetitions": 5000,
+  "references": 499,
+  "weeks": 9,
+  "ratios": [
+    1.0,
+    28.0,
+    280.0
+  ],
+  "methods": [
+    "report_energy",
+    "full_covariance_energy",
+    "regularized_weak_direction"
+  ],
+  "reference_errors": [
+    "matched_reference",
+    "changed_report_mean",
+    "positive_log_translation",
+    "negative_log_translation"
+  ],
+  "targets": [
+    "unchanged_reports",
+    "same_variance_mixture"
+  ],
+  "mean_count": 7000.0,
+  "phi": 0.04,
+  "error_factor": 0.01,
+  "ridge_factor": 0.01,
+  "error_norm": "Measured in fixed coordinates ((q-E_true q)/sd_true(q), log(B+q)). Set epsilon=.01*sd_true(q)/(B+E_true q); aligned and vertical center errors have the same Euclidean norm for each B.",
+  "aligned_reference": "Change the NB mean just enough to move the mapped mean by epsilon along the same reconstruction curve; recompute its exact discrete covariance.",
+  "translated_reference": "Generate the same NB reports but add +/-epsilon to log(B+q) only. Translate the reference center by the same amount; the reference residual law and covariance stay fixed, while target residuals acquire the opposite shift.",
+  "regularization": "In report-regression coordinates retain the source variance and add .01*t^2 to the remaining log-state variance; no coefficient grid is selected from results.",
+  "mixture": "As in curvature.py: 95% NB(phi=.02), 5% NB(phi=.42), both mean 7000. Source mean and variance match the unchanged law.",
+  "scope": "Deterministic reference-perturbation mechanism, not simulated parameter estimation or a new biological noise source. Off-curve reference and target state laws are distinct; do not call rejection against that reference type-I error under a matched null.",
+  "batch": 32
+}

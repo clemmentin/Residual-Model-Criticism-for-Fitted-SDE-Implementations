@@ -1,0 +1,57 @@
+{
+  "seed": 2026101002,
+  "draws_per_point": 32768,
+  "batch": 128,
+  "countries": [
+    "CZE",
+    "GRC"
+  ],
+  "report_amplitude": 1.0487318363048908,
+  "report_phi": 0.09669522641639018,
+  "model": "models\\country_cv\\corrected_20260714_fixednorm_matchedsolver\\neural_sde_sir_valFIN_baseline_recov28_frzgamma.eqx",
+  "points": [
+    {
+      "point_id": "CZE_zero",
+      "country": "CZE",
+      "global_path_index": 4702,
+      "report_date": "2021-02-28",
+      "role": "selected_zero_input_flow"
+    },
+    {
+      "point_id": "CZE_nonfloor",
+      "country": "CZE",
+      "global_path_index": 264,
+      "report_date": "2021-01-31",
+      "role": "selected_large_energy_without_floor"
+    },
+    {
+      "point_id": "GRC_zero",
+      "country": "GRC",
+      "global_path_index": 2796,
+      "report_date": "2021-01-31",
+      "role": "selected_zero_input_flow"
+    },
+    {
+      "point_id": "CZE_control",
+      "country": "CZE",
+      "global_path_index": 2250,
+      "report_date": "2021-01-31",
+      "role": "ordinary_pilot_energy_control"
+    },
+    {
+      "point_id": "GRC_control",
+      "country": "GRC",
+      "global_path_index": 3454,
+      "report_date": "2021-01-31",
+      "role": "ordinary_pilot_energy_control"
+    }
+  ],
+  "path_indices": "Zero-based indices in the original 5000-path neural_report_paths NB_early_observation_fit file. All selected indices are even, hence belong to its original feature pilot.",
+  "controls": "Fixed before new draws: CZE path 2250 and GRC path 3454, both at 2021-01-31. Each minimises absolute distance of full-path tangent-floor-1 mean energy from the original 2500-path pilot median (allowing a median-pair tie). Their paths use no variance floor. These two selected histories do not represent all ordinary histories.",
+  "reconstruction": "Start from the original recorded anchor and retain the original initial raw accumulators. Feed only preceding saved simulated reports through the original advance helper. Compare every reconstructed prefix centre and tangent variance with the saved application arrays.",
+  "sampling": "At each fixed report-before history, independently repeat the original seven-day neural forecast. Draw NB reports conditional on these latent intensities with fixed amplitude and dispersion. Separate deterministic country/point seeds are used for latent and report draws.",
+  "moments": "For each latent draw set u=a*L, w=u+phi*u^2. The empirical-mixture report mean is mean(u) and variance is mean(w)+var(u,ddof=0). Its second moment about the original centre m0 equals variance+(mean(u)-m0)^2 and also mean(w+(u-m0)^2). These are Monte Carlo plug-in estimates, not claimed unbiased estimates.",
+  "tails": "Average scipy.stats.nbinom.sf(saved_report-1,1/phi,1/(1+phi*u)); also report the fraction and count of the paired NB draws at or above that saved report. For saved_report=0 both tail estimates equal one.",
+  "precision": "Retain all latent and report draws and max(2,min(32,N//128)) consecutive block summaries (32 blocks of 1024 at the default N), plus summaries from the first N//2 and all N draws. MC standard errors for mean, analytic tail probability and the second moment about m0 use the block means. Report the largest draw and block shares of the analytic second-moment sum. These expose finite-draw variation and tail sensitivity; they do not prove that rarer events were resolved.",
+  "scope": "Post hoc conditional approximation check at three selected unusual simulated histories and two fixed controls, conditional on the network and report fit. Not repeated-fit calibration, a new validation sample, or a proposal to change the main diagnostic."
+}

@@ -1,0 +1,45 @@
+{
+  "seed": 2026100825,
+  "repetitions": 5000,
+  "references": 499,
+  "covariance_pilot": 200000,
+  "batch": 32,
+  "tau": 28.0,
+  "levels": [
+    "original_example",
+    "CZE",
+    "GRC",
+    "MDA",
+    "FIN",
+    "NOR",
+    "SWE"
+  ],
+  "initial_I_to_report_mean": [
+    0.5,
+    3.563360116767387,
+    8.180100118560746,
+    1.7034537728780088,
+    4.872415036575807,
+    21.65993073445796,
+    18.474790348951267
+  ],
+  "methods": [
+    "direct_report_energy",
+    "log_covariance_mapped_mean",
+    "log_covariance_expected_center",
+    "log_tangent_mapped_mean",
+    "log_tangent_expected_center"
+  ],
+  "targets": [
+    "null",
+    "later_week_transfer",
+    "earlier_week_transfer"
+  ],
+  "count_mean": 2000.0,
+  "phi": 0.04,
+  "independent_two_week_blocks": 4,
+  "transfer_groups_of_seven": 86,
+  "anchor": "Use reconstructed I on the Saturday immediately before the first new Sunday report, divided by the last report already in that history. No future count is used to set a ratio.",
+  "design": "Change only initial I / report mean in the previous independent-report illustration. All count laws, transfer alternatives, pilot counts and target/reference counts are identical across levels. These are not fitted country-specific report models.",
+  "scope": "Controlled sensitivity at observed ratios, not real-data power or calibration. The original-example control should exactly reproduce tau=28 of log_endpoint_weighting.py."
+}

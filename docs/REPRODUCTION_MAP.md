@@ -1,5 +1,9 @@
 # Figure and table reproduction map
 
+For the current 8 October manuscript, use the [complete 14-figure map and
+commands](REPRODUCE_20261008.md#figures-in-the-current-manuscript). The map below
+retains the September figure numbers.
+
 This map covers the 29 September 2026 paper: five main figures and seven
 supplementary figures. Run commands from the repository root.
 `reproduce.py tables` calculates the nonlinear and neural comparison tables

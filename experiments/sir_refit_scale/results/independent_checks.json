@@ -1,0 +1,6 @@
+{
+  "exact_scalar_finite_reference_power": 0.3489616566876037,
+  "quadrature_error": 1.2294747585519546e-10,
+  "known_scalar_null_vs_weak_score_max_difference": 1.2434497875801753e-14,
+  "all_original_three_weight_counts_reproduce": true
+}

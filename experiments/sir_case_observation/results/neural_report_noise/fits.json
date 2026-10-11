@@ -1,0 +1,26 @@
+{
+  "all_training_dates": {
+    "amplitude": 1.0128711001848913,
+    "phi": 0.16366903812093733,
+    "average_negative_log_likelihood": 10.265626900702129,
+    "training_reports": 1832,
+    "intensity_simulations_per_report": 512,
+    "average_gradient_max_abs": 4.1891495061569787e-07,
+    "gradient_check_max_abs": 3.1765348941503735e-08,
+    "amplitude_at_bound": false,
+    "phi_at_bound": false,
+    "optimization_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  "observation_fit_before_first_window": {
+    "amplitude": 1.0487686285709978,
+    "phi": 0.09637121299788774,
+    "average_negative_log_likelihood": 9.562991857682485,
+    "training_reports": 332,
+    "intensity_simulations_per_report": 512,
+    "average_gradient_max_abs": 1.9316868640126507e-09,
+    "gradient_check_max_abs": 6.494192366368612e-07,
+    "amplitude_at_bound": false,
+    "phi_at_bound": false,
+    "optimization_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+  }
+}

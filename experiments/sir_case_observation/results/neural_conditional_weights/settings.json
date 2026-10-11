@@ -1,0 +1,44 @@
+{
+  "seed": 2026100835,
+  "repetitions": 10000,
+  "references": 499,
+  "intensity_paths": 32768,
+  "batch": 128,
+  "comparison_batch": 32,
+  "countries": [
+    "CZE",
+    "GRC",
+    "MDA",
+    "FIN",
+    "NOR",
+    "SWE"
+  ],
+  "report_dispersion": [
+    0.0,
+    0.096,
+    0.164
+  ],
+  "methods": [
+    "common_count_scale",
+    "report_variance_at_mean",
+    "full_report_variance",
+    "tangent_report_variance"
+  ],
+  "targets": [
+    "null",
+    "SIR_sigma_times_1.25",
+    "SIR_beta_plus_0.005",
+    "common_report_variance_times_1.5625"
+  ],
+  "fitted_sigma": 0.00683340709656477,
+  "contexts": "The previous-Sunday history for the first report in each original target window, with six independent future Gaussian/reporting drivers. There is only one future report per country in this experiment.",
+  "fitted_objects": "Freeze the original neural checkpoint. Report amplitude is one and phi is treated as known; .096 and .164 are the same fixed observation-noise levels as the two-substep sensitivity experiment.",
+  "generation": "Use a fixed 32768-member empirical latent intensity distribution for each context and SIR parameter scenario, then draw conditionally independent Poisson or NB counts. Reference and null-target counts use independent draws from the identical empirical mixture.",
+  "approximation": "Exact Monte Carlo rank comparisons conditional on the stored empirical intensity banks. These approximate the continuous SIR intensity distributions; the reported binomial intervals do not include this outer approximation or neural fitting uncertainty.",
+  "centering": "All scores use the original zero-Gaussian-noise latent intensity followed by the reporting mean, fixed across target alternatives.",
+  "covariance": "For each empirical null intensity bank compute mu=mean(L), v=mean((L-mu)^2) with denominator M, the exact variance of that finite bank. Simple scale mu+phi*mu^2; full scale mu+phi*mu^2+(1+phi)*v; tangent replaces v by the continuous neural forecast derivative variance.",
+  "common_scale_alternative": "Keep the null latent bank and mean. In each context set report phi_j=(1.5625*V_null-mu-v)/(mu^2+v), so its full count variance is exactly 1.5625*V_null. This is a constructed common-variance alternative, not a change in neural sigma or a general epidemiological claim.",
+  "sigma_alternative": "Multiply the latent neural sigma by 1.25, including the corresponding Ito drift correction. Keep reporting phi fixed.",
+  "beta_alternative": "Add .005 per day to the nonnegative neural infection rate in both S and log-I drift, with no change to removal or reporting parameters.",
+  "scope": "A controlled comparison near six actual initial histories. No future observed histories are frozen within a synthetic trajectory, no repeated neural fitting is performed, and these are not estimated powers on real data."
+}

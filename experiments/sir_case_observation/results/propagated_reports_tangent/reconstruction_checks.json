@@ -1,0 +1,8 @@
+{
+  "max_sunday_reconstruction_error": 2.4424906541753444e-15,
+  "sigma_zero_has_only_reporting_variance": true,
+  "sigma_zero_center_error": 0.0,
+  "zero_noise_center_relative_error": 1.041811316775056e-15,
+  "tangent_derivative_relative_error": 1.8919267930923875e-10,
+  "check_seed": 2026100915
+}

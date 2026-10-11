@@ -1,0 +1,7 @@
+country,zero_center_relative_error,reference_latent_clipped_paths,null_target_latent_clipped_paths,sigma_target_latent_clipped_paths,beta_target_latent_clipped_paths,maximum_simulated_report,reconstructed_clipping_possible_in_recorded_range,elapsed_seconds
+CZE,0.0,0,0,0,0,281512,False,297.5685306999367
+GRC,0.0,0,0,0,0,29023,False,300.598131300183
+MDA,4.036898531832354e-14,0,0,0,0,47593,False,297.88795059989206
+FIN,0.0,0,0,0,0,248766,False,297.30549999978393
+NOR,0.0,0,0,0,0,21947,False,300.96438160003163
+SWE,0.0,0,0,0,0,19453,False,298.46892120013945

@@ -1,0 +1,11 @@
+{
+  "seed": 2026100831,
+  "baseline_references": 40000,
+  "neural_noise_results": "experiments\\sir_case_observation\\results\\neural_report_noise_4096",
+  "definition": "mean_i |X_i-y| - sum_{i!=j}|X_i-X_j|/(2*M*(M-1)); count-scale CRPS estimated without the finite-ensemble diagonal bias.",
+  "implementation": "For ordered X_(i), half the mean off-diagonal distance equals sum_i (2*i-M-1)*X_(i)/(M*(M-1)). Checked against a direct pairwise calculation.",
+  "source": "Ferro (2014), Fair scores for ensemble forecasts, section 2.3; https://doi.org/10.1002/qj.2270 ; author version https://empslocal.ex.ac.uk/people/staff/ferro/Publications/ferro2013.pdf",
+  "information": "Every conditional mean is a function of reports known at the preceding Sunday. The single-day SIR predictor uses the subsequent Saturday proxy, which is already determined by that preceding report and adds no new report information.",
+  "scaling": "Divide each score by previous_report+1, a common positive quantity known before the target report. This preserves the conditional forecast comparison and avoids raw count scale alone determining the overall summary.",
+  "scope": "Descriptive scores on six previously examined windows. Lower is better for this loss; no cross-country significance test, real-time validation or universal model ranking is asserted. The 53 report errors are not treated as independent observations."
+}

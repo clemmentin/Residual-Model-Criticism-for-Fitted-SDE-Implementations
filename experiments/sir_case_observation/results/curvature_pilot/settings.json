@@ -1,0 +1,29 @@
+{
+  "seed": 2026100806,
+  "repetitions": 128,
+  "references": 199,
+  "independent_weekly_reports": 9,
+  "mean_weekly_count": 7000.0,
+  "phi": 0.04,
+  "ratios": [
+    1.0,
+    28.0,
+    280.0
+  ],
+  "methods": [
+    "report_energy",
+    "full_zero_noise_center",
+    "full_expected_state_center",
+    "quadratic_feature_limit"
+  ],
+  "targets": [
+    "null",
+    "variance_increase",
+    "same_variance_mixture"
+  ],
+  "null_moment_relative_truncation_change": 9.414317677484346e-11,
+  "centering": "Mapped mean q (zero-noise counterpart), or expected mapped state. These are distinct centering choices, not two names for one method.",
+  "alternative_variance": "Mean fixed, phi multiplied by 1.5625.",
+  "alternative_mixture": "Independently per report mix NB(phi=.02) with probability .95 and NB(phi=.42) with probability .05. The mean and variance match NB(phi=.04).",
+  "scope": "A curvature mechanism comparison on one-report observation maps. It does not compare independent biological noise directions or establish a real-data advantage."
+}

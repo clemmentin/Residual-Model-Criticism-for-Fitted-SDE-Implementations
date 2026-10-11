@@ -1,0 +1,3 @@
+country,model,reports,actual_reconstruction_error,actual_center_relative_error,actual_tangent_relative_error,reference_reconstruction_error,latent_paths_with_clipping,zero_paths_with_clipping,reconstructed_paths_with_sunday_clipping,elapsed_seconds
+CZE,poisson,9,4.440892098500626e-16,1.1815706757026315e-10,2.0305746951518943e-14,1.4432899320127035e-15,0,0,0,2.2613940997980535
+CZE,NB_early_observation_fit,9,4.440892098500626e-16,1.1815706757026315e-10,2.0305746951518943e-14,1.4432899320127035e-15,0,0,0,2.272008999949321

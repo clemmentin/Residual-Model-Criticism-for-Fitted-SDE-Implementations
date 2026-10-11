@@ -1,0 +1,91 @@
+{
+  "H": 1.0,
+  "sigma1": 1.0,
+  "sigma2": 0,
+  "kappa0": 0,
+  "L": 10,
+  "K": 2,
+  "X0": [
+    0,
+    0
+  ],
+  "Sigma_star": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "a_L": 0.45,
+  "b_L": 0.285,
+  "c_L": 0.08249999999999996,
+  "rms_error_definition": "Square root of the mean squared conditional-mean error over true paths and K observation steps, at a fixed fitted coupling",
+  "rms_error_over_fitted_sd": 2.918073253904281,
+  "kappa_hat_min": 0.0001,
+  "kappa_hat_max": 1,
+  "curve_points": 121,
+  "whitening_held_eigenvalues": [
+    1.3614399714704795,
+    17.66886305883256
+  ],
+  "whitening_search_upper_4T": 1057.7855779249467,
+  "tail_probability_bound": 1e-13,
+  "plotted_angular_quadrature_order": 128,
+  "plotted_grid_size_each": 2049,
+  "search": "Combined linear and log grids, both CDF signs, bounded local refinement",
+  "numerical_checks": {
+    "equal_weight_chi2_cdf_max_error": 2.220446049250313e-16,
+    "equal_weight_chi4_cdf_max_error": 0.0,
+    "fixed_weight_zero_limit_cdf_max_error": 2.7755575615628914e-16,
+    "max_gap_change_order64_to128_grid1025_to2049": 9.43689570931383e-16,
+    "boundary_mean_formula_error": 0.0,
+    "mean_integrals": [
+      {
+        "distribution": "whitening_held",
+        "analytic_mean_4T": 19.03030303030304,
+        "integrated_mean_4T": 19.030303030302928,
+        "absolute_difference": 1.1013412404281553e-13,
+        "quadrature_error_estimate": 3.0650765861556593e-10
+      },
+      {
+        "distribution": "whitening_reference",
+        "analytic_mean_4T": 4.0,
+        "integrated_mean_4T": 4.000000000000001,
+        "absolute_difference": 8.881784197001252e-16,
+        "quadrature_error_estimate": 4.4618835649017156e-11
+      },
+      {
+        "distribution": "fixed_held_1.0",
+        "analytic_mean_4T": 3.0,
+        "integrated_mean_4T": 2.9999999999999902,
+        "absolute_difference": 9.769962616701378e-15,
+        "quadrature_error_estimate": 4.546763254088981e-11
+      },
+      {
+        "distribution": "fixed_reference_1.0",
+        "analytic_mean_4T": 2.5700000000000003,
+        "integrated_mean_4T": 2.570000000000001,
+        "absolute_difference": 8.881784197001252e-16,
+        "quadrature_error_estimate": 7.413296131213301e-12
+      },
+      {
+        "distribution": "fixed_held_0.1",
+        "analytic_mean_4T": 2.01,
+        "integrated_mean_4T": 2.009999999999996,
+        "absolute_difference": 3.9968028886505635e-15,
+        "quadrature_error_estimate": 6.233397303397631e-11
+      },
+      {
+        "distribution": "fixed_reference_0.1",
+        "analytic_mean_4T": 2.0057,
+        "integrated_mean_4T": 2.0056999999999983,
+        "absolute_difference": 1.7763568394002505e-15,
+        "quadrature_error_estimate": 6.752144038707999e-11
+      }
+    ]
+  },
+  "random_simulation": false
+}

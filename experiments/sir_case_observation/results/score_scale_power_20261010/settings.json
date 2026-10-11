@@ -1,0 +1,74 @@
+{
+  "seed": 2026101001,
+  "random_stream": "Original country seed derivation with purpose 'path-power-'+law; the new base seed gives independent streams from the earlier experiment.",
+  "countries": [
+    "CZE",
+    "GRC",
+    "MDA",
+    "FIN",
+    "NOR",
+    "SWE"
+  ],
+  "windows": {
+    "CZE": "2021-01-01",
+    "GRC": "2021-01-01",
+    "MDA": "2022-08-08",
+    "FIN": "2022-04-02",
+    "NOR": "2022-06-04",
+    "SWE": "2022-06-04"
+  },
+  "reference_groups": 20,
+  "references_per_group": 499,
+  "targets_per_group": 50,
+  "independent_target_paths": 1000,
+  "batch": 128,
+  "methods": [
+    "report_only_floor_1",
+    "tangent_floor_1",
+    "report_only_floor_100",
+    "tangent_floor_100"
+  ],
+  "primary_method": "tangent_floor_1",
+  "features": [
+    "residual_mean",
+    "residual_max_abs_cum",
+    "energy_mean",
+    "energy_max_abs_cum",
+    "energy_lag1"
+  ],
+  "upper_tail_features": [
+    "residual_max_abs_cum",
+    "energy_max_abs_cum"
+  ],
+  "statistics": [
+    "mean_energy",
+    "CE_SD",
+    "CE_IQR",
+    "CE_MAD",
+    "CE_empirical_tail"
+  ],
+  "candidate_statistics": [
+    "CE_SD",
+    "CE_IQR",
+    "CE_MAD",
+    "CE_empirical_tail"
+  ],
+  "targets": [
+    "null",
+    "sigma_times_1.25",
+    "beta_plus_0.001",
+    "beta_plus_0.005",
+    "report_phi_times_1.5625"
+  ],
+  "report_amplitude": 1.0487318363048908,
+  "report_phi": 0.09669522641639018,
+  "model": "models\\country_cv\\corrected_20260714_fixednorm_matchedsolver\\neural_sde_sir_valFIN_baseline_recov28_frzgamma.eqx",
+  "pilot": "For each country and weighting rule, use only even paths from the original 5000-path neural_report_paths NB_early_observation_fit arrays. These 2500 paths fix all four transformations.",
+  "transformations": "SD, IQR and MAD use the same pilot median centre. Scales are sample SD (ddof=1), Q(.75)-Q(.25) with NumPy linear interpolation, and median absolute deviation from the median. No consistency constants: a common positive constant across features does not change maximum-score ranks. Empirical tails reuse the original plus-one tail_score, including its two-sided rule and weak inequalities.",
+  "comparisons": "All scores, scales and floors share the same generated reports. Each group has a separate reference bank and target paths. All six histories and the original null and four alternatives are retained; no country-specific score selection.",
+  "generation": "Original seven-day neural SIR forecast -> NB report -> seven-day smoothing -> raw-state reconstruction -> next forecast. Every path is scored using the original fitted centre and scale at its own reconstructed history.",
+  "alternatives": "Multiply latent sigma by 1.25 with its Ito correction; add .001 or .005 to beta in both drift equations; or multiply reporting phi by 1.5625. Removal rate and report amplitude stay fixed.",
+  "intervals": "Pointwise approximate group-t intervals and paired group differences, conditional on the fixed pilots. Reuse the original nonzero bounded-event interval when empirical group variance is zero. Twenty groups are a screening sample; there is no simultaneous adjustment.",
+  "saved_arrays": "Each country/law file: features[path, method, feature], scores[path, method, statistic]. Pilot files: features[pilot_path, method, feature]. Rank files: ranks[target_law, group, target_path, method, statistic]. All axis orders are recorded here.",
+  "scope": "Exploratory comparison of four fixed feature transformations under fixed generating coefficients. No repeated neural or report fitting; no change to manuscript scores or conclusions. Mean energy is an upper-tail benchmark, not another five-feature candidate."
+}

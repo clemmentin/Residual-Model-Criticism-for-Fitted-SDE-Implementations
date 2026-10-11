@@ -1,0 +1,13 @@
+country,method,independent_targets,reference_n,original_upper_exceedances,original_upper_exceedance_rate,reconstructed_upper_exceedances,reconstructed_upper_exceedance_rate,targets_with_nonnegative_implied_cases,reconstructed_valid_exceedances,reconstructed_valid_exceedance_rate
+CZE,I_tangent,2500,2500,107,0.0428,107,0.0428,1750,69,0.03942857142857143
+CZE,full_tangent,2500,2500,114,0.0456,2500,1.0,1750,1750,1.0
+GRC,I_tangent,2500,2500,116,0.0464,116,0.0464,1074,45,0.04189944134078212
+GRC,full_tangent,2500,2500,131,0.0524,2500,1.0,1074,1074,1.0
+MDA,I_tangent,2500,2500,133,0.0532,133,0.0532,2366,115,0.04860524091293322
+MDA,full_tangent,2500,2500,127,0.0508,2500,1.0,2366,2366,1.0
+FIN,I_tangent,2500,2500,111,0.0444,108,0.0432,1792,59,0.032924107142857144
+FIN,full_tangent,2500,2500,150,0.06,2500,1.0,1792,1792,1.0
+NOR,I_tangent,2500,2500,98,0.0392,100,0.04,1358,39,0.028718703976435934
+NOR,full_tangent,2500,2500,108,0.0432,2500,1.0,1358,1358,1.0
+SWE,I_tangent,2500,2500,158,0.0632,158,0.0632,1482,79,0.053306342780026994
+SWE,full_tangent,2500,2500,151,0.0604,2500,1.0,1482,1482,1.0

@@ -1,0 +1,26 @@
+{
+  "all_training_dates": {
+    "amplitude": 0.9987464039180229,
+    "phi": 0.13473785837116822,
+    "average_negative_log_likelihood": 10.179867559770297,
+    "training_reports": 1832,
+    "intensity_simulations_per_report": 4096,
+    "average_gradient_max_abs": 1.226764119497636e-08,
+    "gradient_check_max_abs": 3.168612706938578e-08,
+    "amplitude_at_bound": false,
+    "phi_at_bound": false,
+    "optimization_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  },
+  "observation_fit_before_first_window": {
+    "amplitude": 1.0487318363048908,
+    "phi": 0.09669522641639018,
+    "average_negative_log_likelihood": 9.564204502572471,
+    "training_reports": 332,
+    "intensity_simulations_per_report": 4096,
+    "average_gradient_max_abs": 4.5338840302994377e-07,
+    "gradient_check_max_abs": 6.493406565777349e-07,
+    "amplitude_at_bound": false,
+    "phi_at_bound": false,
+    "optimization_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+  }
+}

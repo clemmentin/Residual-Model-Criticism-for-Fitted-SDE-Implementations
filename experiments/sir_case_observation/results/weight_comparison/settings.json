@@ -1,0 +1,55 @@
+{
+  "seed": 2026100803,
+  "repetitions": 5000,
+  "references": 499,
+  "batch": 32,
+  "training_sizes": [
+    0,
+    16,
+    256
+  ],
+  "phi": 0.04,
+  "weekly_mean_profiles": {
+    "flat": [
+      9205.586119394335,
+      9205.586119394335,
+      9205.586119394335,
+      9205.586119394335,
+      9205.586119394335,
+      9205.586119394335,
+      9205.586119394335,
+      9205.586119394335,
+      9205.586119394335
+    ],
+    "sir_curve": [
+      118.37648364268483,
+      269.56368907204984,
+      612.0937686676375,
+      1380.9157983901143,
+      3070.561938864652,
+      6613.504199870501,
+      13322.48749429174,
+      23600.939572128333,
+      33861.832129621296
+    ]
+  },
+  "methods": [
+    "fixed_reconstructed_path",
+    "unweighted_reports",
+    "standardized_reports"
+  ],
+  "targets": [
+    "null",
+    "variance_increase",
+    "low_mean_shift",
+    "high_mean_shift"
+  ],
+  "mean_curve": "Known deterministic SIR beta=.22, gamma=.10, S0=.99, I0=.0002; N=1e6, reporting multiplier=.25. Flat uses its average weekly mean.",
+  "training": "n independent NB reports at the profile's average mean, known phi; fit amplitude by sample mean / training mean. The sum is drawn from its exact NB law.",
+  "observation": "Sunday reports, other days zero, seven-day mean rounded to two decimals, 28-day exponential I reconstruction and cumulative S reconstruction.",
+  "covariance": "Propagate D_j=(mu_j+phi*mu_j^2)/49 through the unclipped (S,I) map. Standardized-report energy equals whitening with this matrix. D neglects the at-most .005-case rounding change in each daily equivalent; Monte Carlo rank calibration does not require D to be the exact covariance.",
+  "fitted_reference": "New independent reference reports at the fitted amplitude in each repetition.",
+  "true_null_reference": "Separate true-amplitude null reports, scored using the same fitted center and weights, for common-level sensitivity comparison. Reuse fitted references when parameters are known.",
+  "targets_detail": "Variance: NB phi multiplied by 1.5625, mean fixed. Mean shifts: add 1.5 null SD in the three smallest/largest mean weeks; phi fixed. Only future targets are modified.",
+  "scope": "Controlled report-and-reconstruction experiment; no neural refit, latent diffusion estimation, or real-data calibration guarantee."
+}

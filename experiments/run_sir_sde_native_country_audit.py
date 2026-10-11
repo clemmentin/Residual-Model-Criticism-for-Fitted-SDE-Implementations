@@ -71,6 +71,14 @@ MODEL_ROOT = ROOT / "models" / "country_cv" / "corrected_fixednorm_matchedsolver
 COMMON_MODEL_PATH = (
     MODEL_ROOT / "neural_sde_sir_valFIN_baseline_recov28_frzgamma.eqx"
 )
+# Older bundles use the dated directory for the same retained fit.
+if not COMMON_MODEL_PATH.is_file():
+    _legacy_model_path = (
+        MODEL_ROOT.with_name("corrected_20260714_fixednorm_matchedsolver")
+        / COMMON_MODEL_PATH.name
+    )
+    if _legacy_model_path.is_file():
+        COMMON_MODEL_PATH = _legacy_model_path
 OWID_CACHE_PATH = ROOT / "cache" / "owid_covid_data.csv"
 DEFAULT_OUT_ROOT = (
     ROOT

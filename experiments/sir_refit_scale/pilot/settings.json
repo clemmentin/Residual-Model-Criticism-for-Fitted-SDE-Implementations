@@ -1,0 +1,44 @@
+{
+  "replicates": 128,
+  "training": "Independent one-day log-I increments at the stated fixed starting state; S endpoints are not observed in training. Only beta is fitted.",
+  "references": 199,
+  "horizon": 20,
+  "regularisation": 4.0,
+  "volatility_multiplier": 1.2,
+  "weak_loading": 1.0,
+  "alpha": 0.05,
+  "batch": 32,
+  "seed": 2026100701,
+  "out_dir": "experiments\\sir_refit_scale\\pilot",
+  "model": {
+    "beta": 0.2,
+    "gamma": 0.1,
+    "sigma": 0.05,
+    "susceptible": 0.99,
+    "infectious": 0.001,
+    "observation_step": 1.0,
+    "substeps": 2
+  },
+  "methods": [
+    "fixed",
+    "whitening",
+    "regularised"
+  ],
+  "targets": [
+    "null",
+    "volatility",
+    "weak_noise"
+  ],
+  "calibrations": [
+    "fitted_reference",
+    "true_null_reference"
+  ],
+  "numpy_version": "2.4.2",
+  "analysis_date": "2026-10-07",
+  "fixed_weights": "diag(I_initial^-2,1)/(sigma^2 H), fixed before training.",
+  "regularised_weights": "Use the fitted exact covariance regression, adding c*K*estimated_Var(beta_hat)*(derivative of the adjusted zero-noise centre)^2 to its weak linear-regression remaining variance; c=regularisation. Same rule on target and reference paths.",
+  "target_volatility": "Only future target sigma is multiplied; recompute the Ito drift correction with that sigma.",
+  "target_weak_noise": "Add independent zero-mean S noise after each full observation step, with SD weak_loading times the generating null covariance's linear-regression remaining S SD at that path's current state. This is a specified discrete-kernel departure.",
+  "repetition": "Regenerate training data, beta fit, fitted reference paths, independent true-null calibration paths and a future target per repetition. Targets/methods are paired within each repetition.",
+  "scope": "Controlled SIR mechanism experiment, not the full neural fitting pipeline, weekly reconstruction law or real-data validation."
+}

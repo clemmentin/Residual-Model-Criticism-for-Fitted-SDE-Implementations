@@ -1,0 +1,20 @@
+{
+  "persistence": {
+    "amplitude": 1.1992654955691324,
+    "phi": 0.3889590955643941,
+    "negative_log_likelihood": 19927.78895005861,
+    "gradient_max_abs": 9.592803667146654e-05,
+    "training_reports": 1840,
+    "optimization_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "gradient_check_max_abs": 0.0020559962343327243
+  },
+  "sir": {
+    "amplitude": 1.583904396250423,
+    "phi": 0.9500472919024248,
+    "negative_log_likelihood": 20645.26759428942,
+    "gradient_max_abs": 8.30245262391055e-06,
+    "training_reports": 1840,
+    "optimization_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "gradient_check_max_abs": 0.002055932873417987
+  }
+}
