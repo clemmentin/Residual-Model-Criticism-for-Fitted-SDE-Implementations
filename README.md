@@ -7,7 +7,8 @@ paper. Unreported exploration and working notes are omitted.
 
 ## Install
 
-Use Python 3.12. Clone the repository and run commands from its root:
+The source package was checked with Python 3.13.6. Use Python 3.13, clone
+the repository and run commands from its root:
 
 ```text
 git clone https://github.com/clemmentin/Residual-Model-Criticism-for-Fitted-SDE-Implementations.git

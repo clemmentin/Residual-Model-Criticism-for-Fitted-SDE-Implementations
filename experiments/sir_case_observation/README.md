@@ -19,7 +19,7 @@ locally; the repository contains the small result tables and settings.
 1. Generate the six observed histories and direct-state reference paths:
 
    ```text
-   .\.venv\Scripts\python.exe experiments/sir_joint_residuals/run.py
+   .\.venv\Scripts\python.exe experiments/sir_joint_residuals/run.py --direct-mc 8192
    .\.venv\Scripts\python.exe experiments/sir_case_observation/audit_data.py
    .\.venv\Scripts\python.exe experiments/sir_case_observation/geometry_check.py
    .\.venv\Scripts\python.exe experiments/sir_case_observation/weekly_reference.py

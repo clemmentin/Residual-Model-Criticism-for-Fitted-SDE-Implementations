@@ -8,11 +8,12 @@ See [REPRODUCE.md](../../REPRODUCE.md) for installation and archived inputs.
 Run from the repository root before the reporting calculations:
 
 ```text
-.\.venv\Scripts\python.exe experiments/sir_joint_residuals/run.py
+.\.venv\Scripts\python.exe experiments/sir_joint_residuals/run.py --direct-mc 8192
 ```
 
-The defaults use seed `2026100711`, 5000 paths per country, batches of 250,
-and 4096 direct one-day simulations at each checked state. The six existing
+The reported run uses seed `2026100711`, 5000 paths per country, batches of
+250, and 8192 direct one-day simulations at each checked state. The command
+sets the latter explicitly because the script default is 4096. The six existing
 windows are CZE, GRC, MDA, FIN, NOR and SWE; no new windows are selected.
 The checkpoint is loaded in its stored precision and evaluated in float64.
 The loader accepts both archived directory names for the same fitted model.

@@ -1,10 +1,12 @@
 # Reproduce the October manuscript
 
-Run commands from the repository root with Python 3.12 and the dependencies in
+Run commands from the repository root with Python 3.13 and the dependencies in
 [README.md](README.md). On Linux/macOS, replace `.\.venv\Scripts\python.exe`
 with `.venv/bin/python` and use forward slashes. SIR analyses require the
 existing [Zenodo data and model archive](https://doi.org/10.5281/zenodo.22212995):
 unpack its `cache/` and `models/` directories beside `reproduce.py`.
+The listed dependencies define the tested environment for this source package.
+Some archived experiments used different environments, recorded in their metadata.
 
 The [figure and table map](docs/REPRODUCTION_MAP.md) identifies the numerical
 sources. Small CSV/JSON results are included. Large simulated arrays are
@@ -80,12 +82,24 @@ gives the full simulation commands, seeds and interpretation of the bounds.
 .\.venv\Scripts\python.exe experiments/linear_boundary/plot_score_gap.py
 ```
 
+The linear geometry runner refuses to overwrite existing trials or summaries.
+Use the archive for figure reproduction, or regenerate this experiment in a
+separate copy without `cache/summaries/linear_geometry_mechanism/frozen/`.
+
 The last command uses deterministic CDF integration for the singular-boundary
 example and writes its curve, settings and figure beside the script. The first
 two regenerate the finite-step and coordinate-sensitivity experiments. Their
 saved numerical inputs are also in the archive.
 
 ## Other numerical results retained in the supplement
+
+The archive already contains the frozen country draws, window schedules and
+results below. Skip a calculation when its final outputs are present. To
+regenerate an experiment, work in a separate copy with the archived data,
+models and upstream inputs, but omit that experiment's result directory.
+If its draw or schedule is present but final results are absent, skip
+`draw`/`freeze` and run `evaluate` only. These scripts refuse to overwrite
+existing draws, schedules or results.
 
 ### Full-refit calibration (`internal-p-full`)
 
@@ -125,33 +139,34 @@ The SIR checks use the matching bundle; the recovery-rate reconstruction
 check needs only `cache/owid_covid_data.csv`.
 
 ```powershell
-.\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond1_lo --kappa 0.5 --extra-sigma1 0.020 --scale-factor 1.06 --seed 20260828 --out-dir cache\summaries\coordinate_ablation  # coordinate-ablation tables; repeat for all six rows below
-.\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond1_hi --kappa 0.5 --extra-sigma1 0.030 --scale-factor 1.08 --seed 20260829 --out-dir cache\summaries\coordinate_ablation
-.\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond2_lo --kappa 2.0 --extra-sigma1 0.120 --scale-factor 1.05 --seed 20260830 --out-dir cache\summaries\coordinate_ablation
-.\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond2_hi --kappa 2.0 --extra-sigma1 0.160 --scale-factor 1.10 --seed 20260831 --out-dir cache\summaries\coordinate_ablation
-.\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond3_lo --kappa 2.0 --nonlinear-kappa --extra-sigma1 0.050 --scale-factor 1.05 --seed 20260832 --out-dir cache\summaries\coordinate_ablation
-.\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond3_hi --kappa 2.0 --nonlinear-kappa --extra-sigma1 0.060 --scale-factor 1.10 --seed 20260833 --out-dir cache\summaries\coordinate_ablation
+.\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond1_lo --kappa 0.5 --extra-sigma1 0.020 --scale-factor 1.06 --seed 20260828 --batch-size 256 --out-dir cache\summaries\coordinate_ablation  # coordinate-ablation tables; repeat for all six rows below
+.\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond1_hi --kappa 0.5 --extra-sigma1 0.030 --scale-factor 1.08 --seed 20260829 --batch-size 256 --out-dir cache\summaries\coordinate_ablation
+.\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond2_lo --kappa 2.0 --extra-sigma1 0.120 --scale-factor 1.05 --seed 20260830 --batch-size 256 --out-dir cache\summaries\coordinate_ablation
+.\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond2_hi --kappa 2.0 --extra-sigma1 0.160 --scale-factor 1.10 --seed 20260831 --batch-size 256 --out-dir cache\summaries\coordinate_ablation
+.\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond3_lo --kappa 2.0 --nonlinear-kappa --extra-sigma1 0.050 --scale-factor 1.05 --seed 20260832 --batch-size 256 --out-dir cache\summaries\coordinate_ablation
+.\.venv\Scripts\python.exe experiments\run_coordinate_ablation.py --condition-tag cond3_hi --kappa 2.0 --nonlinear-kappa --extra-sigma1 0.060 --scale-factor 1.10 --seed 20260833 --batch-size 256 --out-dir cache\summaries\coordinate_ablation
 .\.venv\Scripts\python.exe experiments\audit_sir_gamma_reconstruction.py --output tmp\gamma_reconstruction.json  # recovery-rate reconstruction check
 .\.venv\Scripts\python.exe experiments\run_sir_tangent_map_comparison.py    # direct one-day sim / positive-part branch / geometry precision
 .\.venv\Scripts\python.exe experiments/audit_sir_beta_clipping.py --output-dir tmp/beta_clipping
 .\.venv\Scripts\python.exe experiments/audit_sir_beta_clipping.py --mda-one-day --output-dir tmp/mda_one_day_variance
 .\.venv\Scripts\python.exe experiments\audit_sir_te7_deletion.py --output tmp\te7_deletion.json  # lag-7 component-deletion check
-.\.venv\Scripts\python.exe experiments\run_sir_sde_native_short_window_audit.py --phase freeze  # freeze the 30-increment schedule
-.\.venv\Scripts\python.exe experiments\run_sir_sde_native_short_window_audit.py --phase evaluate  # evaluate the frozen schedule
 ```
 
 The MDA single-day command reproduces the 20,000-draw variance ratio in
 Supplement S7; its small saved result is `docs/results/mda_one_day_variance.json`.
 Use a new output directory if repeating either truncation check.
 
-To rerun the country and Nordic-window analyses in a fresh copy of the
-repository containing the data and model bundle:
+For new country and Nordic-window simulations, use the order below, following
+the archive instructions above. The 30-increment windows read the saved
+results of their 60-increment parent windows:
 
 ```powershell
 .\.venv\Scripts\python.exe experiments\run_sir_sde_native_country_audit.py --phase develop
 .\.venv\Scripts\python.exe experiments\run_sir_sde_native_country_audit.py --phase evaluate
-.\.venv\Scripts\python.exe experiments\run_sir_sde_native_temporal_audit.py --phase freeze
-.\.venv\Scripts\python.exe experiments\run_sir_sde_native_temporal_audit.py --phase evaluate
+.\.venv\Scripts\python.exe experiments\run_sir_sde_native_temporal_audit.py --phase freeze --n-bootstrap 5000
+.\.venv\Scripts\python.exe experiments\run_sir_sde_native_temporal_audit.py --phase evaluate --n-bootstrap 5000
+.\.venv\Scripts\python.exe experiments\run_sir_sde_native_short_window_audit.py --phase freeze  # freeze the 30-increment schedule
+.\.venv\Scripts\python.exe experiments\run_sir_sde_native_short_window_audit.py --phase evaluate  # evaluate the frozen schedule
 ```
 
 ### Summarize the coordinate-ablation tables
@@ -164,6 +179,7 @@ paired power differences and their uncertainty with:
 .\.venv\Scripts\python.exe experiments\summarize_coordinate_ablation.py
 ```
 
+The six commands explicitly use the recorded batch size of 256.
 The script reads `cache/summaries/coordinate_ablation/` and writes
 `output/tables/coordinate_ablation.json`. `strengths` supplies the
 `coordinate-ablation-strengths` table; `pooled_null_calibration` and
@@ -205,8 +221,8 @@ To check country eligibility and window placement from
 .\.venv\Scripts\python.exe experiments\audit_country_selection_rules.py --json docs\results\country_selection_audit.json
 ```
 
-To regenerate the LTU/MDA/SVN country draw and results in a fresh copy of the
-repository containing the bundle, run the phases in this order:
+To regenerate the LTU/MDA/SVN country draw and results, run these phases in
+order in a separate copy without this experiment's existing output directory:
 
 ```powershell
 .\.venv\Scripts\python.exe experiments\run_registered_random_country_replication.py --phase draw
@@ -234,8 +250,10 @@ gave \(S_{\mathrm{CE}}=5.9226\), above all 2,500 reference scores, for rank
 
 To regenerate the selection and then the 5,000-path bank:
 
-Run these phases in a fresh copy of the repository containing the bundle.
-For an existing frozen draw, run only the evaluation phase.
+Use a separate copy without the two holdouts' existing result directories.
+For an existing frozen draw without final results, run only the evaluation
+phase. If final results are already present, use them or omit that experiment's
+result directory before regenerating it.
 
 ```powershell
 .\.venv\Scripts\python.exe experiments\run_fixed_calendar_holdout.py --phase freeze

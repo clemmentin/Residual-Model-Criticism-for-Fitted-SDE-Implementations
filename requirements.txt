@@ -3,14 +3,14 @@ equinox==0.13.4
 jax==0.9.0.1
 jaxlib==0.9.0.1
 jaxtyping==0.3.9
-matplotlib==3.10.9
+matplotlib==3.10.8
 ml_dtypes==0.5.4
 numpy==2.4.2
-optax==0.2.8
+optax==0.2.7
 opt_einsum==3.4.0
 pandas==3.0.1
 python-dateutil==2.9.0.post0
-requests==2.34.2
+requests==2.32.5
 scipy==1.17.0
 signax==0.2.1
 six==1.17.0
