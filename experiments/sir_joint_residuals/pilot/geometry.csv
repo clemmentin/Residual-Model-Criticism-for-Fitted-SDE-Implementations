@@ -1,2 +1,0 @@
-country,start,median_remaining_to_I_variance,min_remaining_to_I_variance,median_abs_covariance_correlation,observed_weak_mean,observed_weak_mean_energy,observed_floor_fraction,reference_floor_fraction,reference_paths_with_floor,reference_clip_fraction,reconstruction_observed_max_abs,reconstruction_observed_rms,reconstruction_reference_median_rms
-CZE,2021-01-01,4.196731063774125e-06,2.432398575745081e-06,0.8429260304590424,8.002549262982884,3436.5223679316705,0.0,0.07356770833333333,0.2890625,0.0,2.0816681711721685e-16,9.317284678891754e-17,0.0001498626485105247

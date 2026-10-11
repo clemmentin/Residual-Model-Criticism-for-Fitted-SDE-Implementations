@@ -1,8 +1,0 @@
-{
-  "seed": 2026100833,
-  "repetitions": 20000,
-  "reports": 9,
-  "references": 99,
-  "scope": "Numerical check of the same conditional rank implementation under three exactly specified count laws, including deterministic and heavily tied observations. Use analytical normal/chi-square two-sided tests of the resulting innovations; no parameter fitting, reference-law approximation or selected acceptance criterion.",
-  "reason": "Validate tie randomization and sequential conditioning before interpreting the neural report diagnostic. This does not test whether the actual neural report model is correct."
-}

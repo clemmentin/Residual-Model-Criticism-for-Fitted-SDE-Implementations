@@ -1,195 +1,62 @@
-# 整体分布差异与指定检验水平
+# CDF differences and rejection error at a fixed level
 
-两种权重选择规则使用相同的[非线性模型、拟合方法和能量得分](README.md)，但选出了不同权重。本文件在事先固定的拟合结果上，检查两种校准要求是否不同，以及上界过宽如何影响权重选择。仅凭选择结果不同，不能判断两种程序的全部功效差额是否必要。
+This check supports Supplement S5.4 and the nonlinear comparison in Figure S4.
+See [README.md](README.md) for the model and scores and Supplement S3.6
+and S5.4 for proofs and continuous-interval bounds.
 
-## 1. 固定的问题
+## Fixed fit and quantities
 
-验证使用事先固定的 `n=1024, fit=0` 拟合结果。其相对参数区间为
+The input is the first n = 1024 fit in `coupling/fits.csv`, held fixed before
+verification. For relative parameter error d = kappa / fitted_kappa - 1,
+its training interval is I = [-0.012948637968624443, 0.029633906644098706]. The realised error is
+-0.002719161839392026; endpoints are candidate parameters.
 
-\[
-I=[-0.012948637968624443,\;0.029633906644098706].
-\]
+For each ridge parameter ell, F(ell,d) is the target score CDF and F(ell,0)
+is the fitted-reference score CDF. D(ell,I) is the largest CDF difference
+over d in I and all score thresholds. R(ell,I) is the largest absolute
+rejection-probability error over d in I, after averaging over a fresh,
+independent bank of 499 references. The rank level is 0.05 and the
+allowed error is 0.02. Thus D and R describe different requirements.
 
-该模拟拟合结果的实际相对误差为 -0.002719161839392026。下面检查整个不确定性集合 I；区间端点只是候选参数，不代表已知的真实参数。
+## Reproduce
 
-令
+Run from the repository root with the packages in `requirements.txt`:
 
-\[
-D_\ell(I)=\sup_{d\in I}\|F_{\ell,d}-F_{\ell,0}\|_\infty,
-\quad
-R_\ell(I)=\sup_{d\in I}|r_{\ell,d}-\alpha_M|,
-\]
-
-其中 F 是累积分布函数（CDF），r 是对新的、独立的大小 M 参考样本积分后的条件拒绝概率。取 M=499、alpha=.05、alpha_M=25/500=.05、epsilon=.02。
-
-目标是用带模拟误差的上下界核查
-
-\[
-D_0(I)>.02,\qquad R_0(I)\le.02.
-\tag{1}
-\]
-
-即使 (1) 成立，也只说明完整白化不能满足该集合上的整体 CDF 差异要求。它不证明权重参数 ell=.3 必要，也不证明原 9.08% 与 30.10% 的全部检出率差额必要，或某种得分方法在所有方法中最优。
-
-## 2. 固定水平误差的解释性表示
-
-固定拟合结果和候选权重参数 ell，令 k=floor(alpha(M+1))，1<=k<=M，
-
-\[
-g(u)=\Pr\{\operatorname{Bin}(M,1-u)\le k-1\},
-\qquad \phi_\ell(t)=g\{F_{\ell,0}(t)\}.
-\]
-
-**命题。** 若参考分布连续，则
-
-\[
-r_{\ell,d}-\alpha_M
-=-\int_{\mathbb R}(F_{\ell,d}-F_{\ell,0})\,d\phi_\ell.
-\tag{2}
-\]
-
-证明：两种分布下的拒绝概率之差为 \(\int \phi_\ell\,d(F_{\ell,d}-F_{\ell,0})\)。使用 Stieltjes 积分的分部积分公式时，边界项为零；phi 连续，因此没有跳跃乘积项，得到 (2)。phi 从零增加到一，其积分权重的总质量为一。因此，拒绝概率偏差的绝对值不超过 CDF 的最大差异。
-
-求导可得
-
-\[
-g'(u)=\frac{u^{M-k}(1-u)^{k-1}}{B(M-k+1,k)}.
-\]
-
-写 Q_0 为参考广义分位数函数，H_d(u)=F_d(Q_0(u))-u，则等价地
-
-\[
-r_{\ell,d}-\alpha_M=-E[H_d(U)],
-\qquad U\sim\operatorname{Beta}(M-k+1,k).
-\tag{3}
-\]
-
-本例中的 Beta(475,25) 分布均值为 .95，中央 95% 区间为 [.9292794512,.9673189313]。它描述随机参考阈值在参考分位数尺度上的位置。
-
-记 G 为该 Beta 分布的累积分布函数。为区分差异发生的位置与正负抵消，计算
-
-\[
-A_+=\int(H_d)_+\,dG,\qquad A_-=\int(-H_d)_+\,dG.
-\]
-
-拒绝概率偏差为 A_--A_+，加权绝对差为 A_-+A_+。CDF 最大差异较大而加权绝对差很小，说明最大差异发生在该检验水平权重较小的位置。加权绝对差较大而有符号结果很小，则说明正负差异抵消较多。两种情况可以同时存在。
-
-## 3. 独立验证与共同误差预算
-
-拟合结果、区间 I、epsilon 和有限 M 均保持不变。验证前已经固定两个端点，下界由这些端点提供，无需搜索整个区间。小规模探索使用 seed=2026092140，正式验证使用不同的 seed=2026092141。
-
-验证路径数预先取 262144 和 2097152，较小样本是较大样本的前缀。候选 ell 为 0,.001,.003,.01,.03,.1,.3。所有候选和参数点共用噪声，但不同路径相互独立。
-
-同时检查三种区间处理：
-
-1. 原规则：用外包区间的八等分中与 I 相交的四段覆盖 I，保留伸出 I 的部分。
-2. 把这四段的端点截到实际 I。
-3. 直接将实际 I 分为 32 段。
-
-第二项与第三项保持同一个训练区间，只收紧计算上下界所用的包络。它们分别检查区间外多出的范围和逐路径包络的分段误差。
-
-所有参考、端点以及包络 CDF 共计不超过
-
-\[
-N_F=2\times7\times\{3+2(4+4+32)\}=1162.
-\]
-
-全部验证上下界共用总模拟失败概率 eta=.0025。每个样本量使用
-
-\[
-b_N=\sqrt{\frac{\log(2N_F/\eta)}{2N}}.
-\]
-
-由 DKW 不等式和联合概率界，以至少 99.75% 的验证模拟概率，全部所报上下界同时成立。这个同时事件覆盖共用路径、嵌套样本量，以及最终展示下界较大的端点的选择。
-
-端点 d 的下界是
-
-\[
-\underline D_\ell(d)=
-\left[\|\widehat F_{\ell,d}-\widehat F_{\ell,0}\|_\infty-2b_N\right]_+.
-\tag{4}
-\]
-
-由于 d 属于 I，它也是 D_ell(I) 的下界。连续区间的 D、R 上界使用原二次式的精确极值和单调积分论证，按上述共同误差预算重新计算。
-
-原训练区间的失败概率 gamma=.0025 没有改变。(1) 是对已经固定的集合 I 的陈述，本身不需要将训练覆盖率再当作模拟置信度。如果进一步要把 R(I) 的结论用于未知真实参数，则仍须计入训练区间的覆盖事件。
-
-## 4. 结果和解释
-
-在同一个同时概率至少为 99.75% 的验证事件上，高精度计算给出
-
-\[
-\boxed{\quad .02127\le D_0(I)\le .02853,\qquad
-R_0(I)\le .00453<.02.\quad}
-\tag{5}
-\]
-
-展示的上下界向外取整，完整精度保留在 CSV。因此 (1) 得到支持；不是只因为某个 CDF 上界没有通过检查。
-
-CDF 下界来自事先固定的区间上端 d=0.029633906644098706。该点的经验 CDF 最大差异约为 .0248937607，扣除共同模拟余量约 .0036202042，得到下界约 .0212735565。连续区间拒绝概率的界向外取整为 [.04626,.05453]。CDF 下界只需一个点，拒绝概率的上下界覆盖整个 I。
-
-在该参数点，经验最大 CDF 差出现在参考分位约 .35976，对应得分约 1.52267。计入参考 CDF 的误差，该得分的真实参考分位属于约 [.35794,.36157]，远离 Beta 权重的中央 95% 区间 [.92928,.96732]。
-
-### 差异来自哪里
-
-在该参数点，正、负加权面积的估计分别为
-
-\[
-\widehat A_+=0.0000012617,\qquad
-\widehat A_-=0.0007686242.
-\]
-
-有符号拒绝偏差估计为 .0007673625，加权绝对差估计为 .0007698860。估计曲线中几乎没有正负抵消。
-
-更有依据的判断来自同一 DKW 事件给出的面积界：
-
-\[
-\int |H_d|\,dG\le .00460<.02.
-\tag{6}
-\]
-
-因此，即使不考虑正负抵消，也足以解释指定水平的误差为何很小：大的 CDF 差异发生在该检验水平权重很小的位置。正负面积各自的置信界较宽，所以极小的正面积估计不能证明总体正面积也接近零。
-
-### 上界也确实存在额外保守性
-
-完整白化的 CDF 上界如下，均向上取整到五位小数：
-
-| 验证路径数 | 原外包四段 | 截到实际区间的四段 | 实际区间内 32 段 |
-|---:|---:|---:|---:|
-| 262144 | .04328 | .03535 | .03523 |
-| 2097152 | .03659 | .02866 | .02853 |
-
-对这一拟合结果，去掉伸出 I 的部分所带来的改善，明显大于继续细分成 32 段的改善。增加验证路径数也减少了共同模拟余量。但这些收紧都没有让完整白化满足整体 CDF 差异要求；式 (5) 的下界已经排除了它。
-
-同时，ell=.1 的连续区间 CDF 上界为 .01804，已经满足 .02 的要求。原规则选择的 ell=.3 因而不是这一拟合结果所必需的权重限制。ell=.01 和 .03 的上下界仍跨过 .02，因此尚未确定满足要求的最小岭参数。
-
-这给出了两个结论：**指定水平与整体 CDF 要求在该集合中确实不同；原程序选择 ell=.3 又有一部分原因是上界过宽。** 原来 9.08% 与 30.10% 是 64 次拟合的程序平均检出率。这次单个拟合结果的验证不能解释其全部差额，也不能替代整批结果。
-
-从复现包根目录运行
-`.\.venv\Scripts\python.exe experiments/nonlinear_weight_selection/verify_separation.py --plot-only`
-可由保存结果生成 `separation/separation.png`，无需重跑模拟。
-
-数据文件：
-
-- [端点下界](separation/point_bounds.csv)
-- [连续区间上界及精度对照](separation/bound_refinement.csv)
-- [积分机制](separation/mechanism.json)
-- 图：按上述命令生成 `separation/separation.png`。
-
-## 5. 数值积分与核查
-
-左侧机制曲线使用验证参考样本的分位数。积分权重由 Beta 分布在各网格区间的概率给出。离散经验积分与直接二项分布积分的控制变量估计逐项核对；两者仍是对总体分布恒等式的模拟估计。
-
-同一 DKW 事件也给出参考分位数上的 CDF 差上下界。利用单调性和 Beta 区间概率，可以计算正负加权面积的上下界，并计入有限积分网格的误差。面积界较宽时，仅凭一条估计曲线不能确认正负抵消。
-
-直接欧拉演化、拟合模型的零噪声中心及矩阵递推，与二次得分表示独立比较。经验 KS 计算还与 SciPy 的计算比较，包括并列值和样本量不同的情况。检查见 [checks.json](separation/checks.json)。
-
-直接欧拉和矩阵计算与二次式的最大差异为 1.78e-15，KS 检查误差为 4.17e-17，离散加权积分与直接拒绝概率差的核对误差为 8.90e-18。完整验证约需 347 秒；它检查一个事先固定的拟合结果，不能说明上述差异在全部 64 次拟合中都成立。
-
-复现：
-
-```powershell
-.\.venv\Scripts\python.exe experiments\nonlinear_weight_selection\verify_separation.py --out-dir tmp\separation_reproduction
+```text
+python -B experiments/nonlinear_weight_selection/verify_separation.py
+python -B experiments/nonlinear_weight_selection/verify_separation.py --plot-only
 ```
 
-全部设置保存在 [settings.json](separation/settings.json)。
+The first command reruns the verification; the second redraws the saved
+results only. Use `--out-dir output/separation_reproduced` for a separate
+run. The input remains the retained `coupling/fits.csv`.
+
+The verification uses seed 2026092141, batch size 32768, and nested samples
+of 262144 and 2097152 independent paths. Ridge values are 0, .001, .003,
+.01, .03, .1 and .3. All bounds share a DKW error budget of .0025 over
+1162 CDFs, giving a joint simulation confidence of at least 99.75%.
+The training interval is fixed in this statement; using it to cover the
+unknown true parameter also requires its separate training coverage event.
+
+## Outputs and conclusions
+
+Files are written under `separation/` unless `--out-dir` is supplied:
+
+- `settings.json` records the fit, seeds, sample sizes and error allocation.
+- `point_bounds.csv` contains the two endpoint checks.
+- `bound_refinement.csv` compares the original four-cell cover, four cells
+  clipped to I, and a 32-cell partition of I.
+- `mechanism.csv` and `mechanism.json` record the CDF difference and its
+  rejection-threshold-weighted integral; `checks.json` records numerical checks.
+
+With outward rounding, .02127 <= D(0,I) <= .02853 and R(0,I) <= .00453.
+Whitening therefore fails the .02 CDF requirement but meets the specified
+level requirement on this interval. Ridge .1 has CDF upper bound .01804;
+the original choice .3 is not necessary for this fixed fit.
+
+At the upper endpoint, the signed rejection-error estimate is .00076736
+and the weighted absolute difference is .00076989, with upper bound .00460.
+The large CDF difference occurs away from the relevant rejection thresholds;
+substantial cancellation is not needed to explain the small level error.
+This single-fit verification does not explain the entire power difference
+between selection procedures averaged over 64 fits.

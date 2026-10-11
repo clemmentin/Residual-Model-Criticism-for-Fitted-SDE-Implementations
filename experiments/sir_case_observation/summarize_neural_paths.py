@@ -13,9 +13,11 @@ OUT = HERE/"results/neural_report_paths"
 MODEL = "NB_early_observation_fit"
 
 
-def main():
+def main(out_dir=None):
+    destination = OUT if out_dir is None else Path(out_dir)
+    destination.mkdir(parents=True, exist_ok=True)
     table = pd.read_csv(OUT/"global_comparison.csv")
-    table[table.model.eq(MODEL)&table.method.isin(["report_only_floor_1", "tangent_floor_1"])].to_csv(OUT/"main_weight_comparison.csv", index=False)
+    table[table.model.eq(MODEL)&table.method.isin(["report_only_floor_1", "tangent_floor_1"])].to_csv(destination/"main_weight_comparison.csv", index=False)
     settings = json.loads((OUT/"settings.json").read_text())
     amplitude, phi = settings["models"][MODEL]
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
@@ -43,11 +45,14 @@ def main():
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=False, fontsize=9)
     fig.suptitle("Residual curves for weekly reports\nFixed neural and report parameters; propagated scale, variance floor 1", fontsize=12)
-    fig.savefig(OUT/"matched_report_cumulative_curves.png", dpi=180)
-    fig.savefig(OUT/"matched_report_cumulative_curves.pdf")
+    fig.savefig(destination/"matched_report_cumulative_curves.png", dpi=180)
+    fig.savefig(destination/"matched_report_cumulative_curves.pdf")
     plt.close(fig)
-    (OUT/"figure_scope.txt").write_text("CZE and FIN were chosen for illustration after examining all six original windows. The shaded regions are pointwise fixed-model reference intervals, not simultaneous bands or intervals for fitted-parameter uncertainty. All six windows, all weighting variants and both feature-score transformations remain in the tables.\n")
+    (destination/"figure_scope.txt").write_text("CZE and FIN were chosen for illustration after examining all six original windows. The shaded regions are pointwise fixed-model reference intervals, not simultaneous bands or intervals for fitted-parameter uncertainty. All six windows, all weighting variants and both feature-score transformations remain in the tables.\n")
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, default=OUT)
+    main(parser.parse_args().out_dir)

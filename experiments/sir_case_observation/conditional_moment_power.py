@@ -32,7 +32,18 @@ import time
 import numpy as np
 import pandas as pd
 
-from score_scale_power import FEATURES, UPPER_COLUMNS, feature_matrix, rank_scores
+FEATURES = ("residual_mean", "residual_max_abs_cum", "energy_mean",
+            "energy_max_abs_cum", "energy_lag1")
+UPPER_COLUMNS = (1, 3)
+
+
+def feature_matrix(values):
+    return np.column_stack([values[name] for name in FEATURES])
+
+
+def rank_scores(reference, target):
+    """Plus-one upper ranks, with ties treated as exceedances, within groups."""
+    return (1+np.sum(reference[:, :, None] >= target[:, None], axis=1))/(reference.shape[1]+1.)
 
 
 HERE = Path(__file__).resolve().parent

@@ -46,7 +46,7 @@ def _load() -> pd.DataFrame:
 
 
 def _series(cdf: pd.DataFrame, threshold: float, recovery_days: float):
-    """Active-period block and audit window for one country, per train_sde.py."""
+    """Active-period block and audit window for one country, per sir_data.py."""
     cdf = cdf[cdf["date"] >= START].sort_values("date")
     pop_vals = cdf["population"].dropna()
     if pop_vals.empty:

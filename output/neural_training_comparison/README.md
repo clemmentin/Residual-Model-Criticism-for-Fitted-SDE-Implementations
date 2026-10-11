@@ -48,7 +48,7 @@ From the repository root, calculate the supplementary table from the included CS
 
 For score-level reanalysis, supply `output/ce_conditional_fit_pilot/` and
 `output/ce_conditional_tangent_fit/` from the matching bundle, or generate them
-using [section 6 of REPRODUCE.md](../../REPRODUCE.md#6-neural-training-comparison).
+using [REPRODUCE.md](../../REPRODUCE.md#neural-training-comparison-supplement-s5).
 Then run:
 
 ```powershell

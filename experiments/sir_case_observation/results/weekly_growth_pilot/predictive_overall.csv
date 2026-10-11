@@ -1,5 +1,0 @@
-period,model,reports,mean_nll,energy
-all_training_dates,persistence,53,9.577207683230041,0.1831433384928336
-all_training_dates,recent_growth,53,9.52196515487313,0.17148584633638264
-before_first_window,persistence,53,9.130180419896908,0.6532934219116706
-before_first_window,recent_growth,53,9.038124256673441,1.112661599041103

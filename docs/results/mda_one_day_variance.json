@@ -1,0 +1,33 @@
+{
+  "country": "MDA",
+  "start_date": "2022-06-11",
+  "end_date": "2022-06-12",
+  "n": 20000,
+  "seed": 20260829,
+  "jax_enable_x64": false,
+  "coordinate": "training-normalized log infectious fraction",
+  "sample_covariance_divisor": 19999,
+  "native_tangent_cov": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.2794960639439523e-05
+    ]
+  ],
+  "mc_cov": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.2647344055208717e-05
+    ]
+  ],
+  "tangent_I_variance_over_mc": 1.0116717457504456,
+  "negative_beta_substeps": 200000,
+  "projected_substeps": 0
+}

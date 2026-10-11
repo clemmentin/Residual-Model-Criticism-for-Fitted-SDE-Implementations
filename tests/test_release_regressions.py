@@ -16,11 +16,8 @@ import jax.numpy as jnp
 from experiments import bi_synthetic_full_refit_internal_pvalue_calibration as calibration
 from experiments import run_linear_geometry_mechanism as linear
 from experiments import run_fixed_calendar_holdout as holdout
-from experiments import run_sir_trec_gamma_decoupling as decoupling
 from experiments import summarize_full_refit_calibration as reporting
-from experiments import run_sir_swd_kernel_diagnostic as swd
 import config as config_module
-import losses
 import sir_data
 
 
@@ -199,37 +196,6 @@ class ReleaseRegressionTests(unittest.TestCase):
             calibration._validate_existing_config(paths, trials, config, 1234)
             with self.assertRaisesRegex(ValueError, "seed"):
                 calibration._validate_existing_config(paths, trials, config, 2234)
-
-    def test_missing_forecast_input_does_not_overwrite_summary(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            source, output = root / "source.csv", root / "output.csv"
-            pd.DataFrame([{"case": "baseline", "experiment": "baseline"}]).to_csv(source, index=False)
-            output.write_text("existing valid results\n", encoding="utf-8")
-            with patch.object(decoupling, "SUMMARY_DIR", root), patch.object(decoupling, "SOURCE_PATH", source), \
-                    patch.object(decoupling, "OUT_PATH", output), self.assertRaises(FileNotFoundError):
-                decoupling.main()
-            self.assertEqual(output.read_text(encoding="utf-8"), "existing valid results\n")
-
-    def test_forecast_summary_requires_finite_metrics(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            row = dict.fromkeys(decoupling.SUMMARY_COLUMNS, 0.5)
-            row["forecast_smape"] = np.nan
-            pd.DataFrame([row]).to_csv(root / "summary_baseline.csv", index=False)
-            with patch.object(decoupling, "SUMMARY_DIR", root), self.assertRaises(ValueError):
-                decoupling._load_summary_metrics("baseline")
-
-    def test_swd_validation_preserves_historical_one_day_loss(self):
-        config = config_module.Config()
-        config.TRAINING_PATH_LENGTH = 3
-        config.FAST_EULER_LOSS = False
-        data = SimpleNamespace(val_set=SimpleNamespace(
-            ys=np.zeros((1, 3, 2)), controls=np.zeros((1, 3, 1))))
-        diagnostics = {"loss_nll": -1.0, "loss_mse": 0.0, "bi_z_std": 1.0}
-        with patch.object(losses, "loss", return_value=(-1.0, diagnostics)) as loss:
-            swd._validation_nll(None, config, data)
-        self.assertIs(loss.call_args.kwargs["fast_euler"], True)
 
 
 if __name__ == "__main__":

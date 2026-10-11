@@ -105,91 +105,6 @@ def daily_stems(ax, z, reference, *, square=False, color=INK) -> None:
     ax.set_axisbelow(True)
 
 
-def plot_holdouts(records: dict) -> None:
-    grc, cze = records["GRC"], records["CZE"]
-    g, rg = grc["observed"], grc["reference"]
-    c, rc = cze["observed"], cze["reference"]
-    cg = np.cumsum(g*g-1)/np.sqrt(60)
-    fig = plt.figure(figsize=(WIDTH, 5.95))
-    path_legend(fig, sample_paths=True)
-    columns = [.105, .595]
-    for letter, country, left in zip("ab", ("CZE", "GRC"), columns):
-        item = records[country]
-        ax = fig.add_axes([left, .745, .38, .15])
-        dates = item["state_dates"]
-        q = np.quantile(item["reference_log_I"], [.05, .5, .95], axis=0)
-        ax.fill_between(dates, q[0], q[2], color=BAND, alpha=.55, linewidth=0, zorder=1)
-        for path in item["reference_log_I"][:6]:
-            ax.plot(dates, path, color="#A7A69F", lw=.7, alpha=.8, zorder=2)
-        ax.plot(dates, q[1], color=REF, lw=.85, ls=(0, (3, 3)), zorder=3)
-        ax.plot(dates, item["observed_log_I"], color=ACCENT if country == "GRC" else INK,
-                lw=1.4, zorder=4)
-        ax.set_xlim(dates[0], dates[-1])
-        ax.set_xticks(pd.to_datetime(["2021-01-01", "2021-02-01", "2021-03-02"]),
-                      ["1 Jan", "1 Feb", "2 Mar"])
-        ax.yaxis.set_major_locator(MaxNLocator(3))
-        ax.set_ylabel(r"$\log I_t$")
-        ax.set_title(f"({letter}) {country}: reconstructed " + r"$\log I_t$",
-                     loc="left", fontsize=9.5, pad=8)
-
-    state_limits = [ax.get_ylim() for ax in fig.axes]
-    for ax in fig.axes:
-        ax.set_ylim(min(lo for lo, _ in state_limits),
-                    max(hi for _, hi in state_limits))
-
-    comparison_ax = fig.add_axes([columns[0], .42, .38, .235])
-    energy_ax = fig.add_axes([columns[1], .42, .38, .235])
-    cze_centring_ax = fig.add_axes([columns[0], .13, .38, .16])
-    centring_ax = fig.add_axes([columns[1], .13, .38, .16])
-
-    line_panel(energy_ax, cg, np.cumsum(rg*rg-1, axis=1)/np.sqrt(60),
-               color=ACCENT, width=1.75)
-    energy_ax.set_ylim(-7.05, 3.1)
-    energy_ax.set_yticks([-6, -4, -2, 0, 2])
-    energy_ax.set_title("(d) GRC: energy deficit", loc="left", fontsize=9.5, pad=8)
-    energy_ax.set_ylabel("Cumulative energy")
-    energy_ax.set_xlabel("Holdout day")
-    ratio = grc["metrics"][data_source.METRIC] / grc["reference_energy"]
-    energy_ax.text(.035, .94, f"Mean energy: {ratio:.0%} of ref. median",
-                   transform=energy_ax.transAxes, va="top", fontsize=8.4)
-    minimum_day = int(np.argmin(cg))+1
-    energy_ax.scatter(minimum_day, cg[minimum_day-1], s=24, color=ACCENT, zorder=5)
-    energy_ax.annotate(
-        f"Day {minimum_day}: {cg[minimum_day-1]:.2f}",
-        xy=(minimum_day, cg[minimum_day-1]), xytext=(7, -6.3),
-        fontsize=8.5, ha="left", va="center",
-        arrowprops=dict(arrowstyle="-", color=MUTED, lw=.65),
-    )
-    line_panel(comparison_ax, np.cumsum(c*c-1)/np.sqrt(60),
-               np.cumsum(rc*rc-1, axis=1)/np.sqrt(60))
-    comparison_ax.set_ylim(-7.05, 3.1)
-    comparison_ax.set_yticks([-6, -4, -2, 0, 2])
-    comparison_ax.set_title("(c) CZE: energy", loc="left", fontsize=9.5, pad=8)
-    comparison_ax.set_ylabel("Cumulative energy")
-    comparison_ax.set_xlabel("Holdout day")
-
-    for ax, letter, country in [(cze_centring_ax, "e", "CZE"),
-                                 (centring_ax, "f", "GRC")]:
-        item = records[country]
-        z, ref = item["observed"], item["reference"]
-        line_panel(ax, np.cumsum(z)/np.sqrt(60),
-                   np.cumsum(ref, axis=1)/np.sqrt(60),
-                   color=ACCENT if country == "GRC" else INK)
-        ax.set_ylim(-2.1, 2.1)
-        ax.set_yticks([-2, 0, 2])
-        ax.set_title(f"({letter}) {country}: cumulative residuals",
-                     loc="left", fontsize=9.5, pad=8)
-        rank = item["score"]["martingale_rank_pvalue"]
-        ax.text(.04, .94, f"Centring rank: {rank:.3f}", transform=ax.transAxes,
-                va="top", fontsize=8.3)
-        ax.set_ylabel(r"$C_z(n)$")
-        ax.set_xlabel("Holdout day")
-
-    fig.text(.54, .025, r"Global $S_{\mathrm{CE}}$: CZE $p=0.0612$; GRC $p=1/2501$",
-             fontsize=9, va="center", ha="center")
-    save(fig, "01_fixed_calendar")
-
-
 def plot_country_patterns(records: dict) -> None:
     fig = plt.figure(figsize=(WIDTH, 4.35))
     path_legend(fig)
@@ -313,11 +228,10 @@ def plot_windows(table: pd.DataFrame) -> None:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     configure()
-    records = {c: data_source.load_paths(c) for c in ("CZE", "GRC", "LTU", "MDA", "SVN")}
+    records = {c: data_source.load_paths(c) for c in ("LTU", "MDA", "SVN")}
     # The existing loader checks the displayed transformations against saved metrics.
     data_source.OUT.mkdir(parents=True, exist_ok=True)
     windows = data_source.window_energy_table()
-    plot_holdouts(records)
     plot_country_patterns(records)
     plot_windows(windows)
 

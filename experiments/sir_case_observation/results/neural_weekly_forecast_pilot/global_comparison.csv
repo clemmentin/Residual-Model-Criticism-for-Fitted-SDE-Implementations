@@ -1,5 +1,0 @@
-country,model,family,tail_global_reference_rank,dominant_feature,auxiliary_randomization,mean,energy,energy_lag1
-CZE,neural_weekly_poisson,sequential_forecast_ranks,0.001999600079984003,energy,0,0.35484273620913165,4.445017628016625,0.6613623105399327
-CZE,neural_weekly_poisson,sequential_forecast_ranks,0.0011997600479904018,energy,1,0.37993978564257563,4.745408754694551,0.6747588083210035
-CZE,neural_weekly_poisson,sequential_forecast_ranks,0.0011997600479904018,energy,2,0.21908637577332,5.021461446537901,0.6618426680678221
-CZE,neural_weekly_poisson,sequential_forecast_ranks,0.0009998000399920016,energy,3,0.22846813106055563,4.850208213510314,0.5609334079227629

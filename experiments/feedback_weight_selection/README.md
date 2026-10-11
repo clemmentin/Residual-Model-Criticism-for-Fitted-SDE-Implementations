@@ -27,9 +27,11 @@ The internal rank level is 0.024. The theoretical overall null upper bound
 is 0.024 + 0.02 + 2/1024 + 0.0025 = 0.048453125, below 5%.
 The empirical null frequency does not establish this guarantee.
 
-`results/fit00/` through `fit15/` contain the original settings, training-set
-calculation, per-cell counts, candidate bounds, final ranks and numerical
-checks. Output paths in the settings are relative to the repository root.
+`results/fit00/` through `fit15/` contain settings and training calculations
+in `settings.json`, training-inversion cells in `training_cells.csv`,
+selection counts in `cells.csv`, candidate bounds in `bounds.csv`, and final
+ranks in `final_test.json`. Output paths in the settings are relative to
+the repository root.
 
 ## Check the numerical calculations
 

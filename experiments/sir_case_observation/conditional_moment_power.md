@@ -1,175 +1,56 @@
-# 用固定条件模拟修正完整报告路径的残差
+# Conditional-moment checks
 
-2026-10-10。本轮接续[五点条件矩核查](conditional_scale_check.md)，将修正规则应用到每条先导、参考和目标路径实际访问的历史，再比较完整路径的评分和检出率。先检查捷克和希腊这两类已定位问题，不把本轮结果称为六国验证。
+These calculations reproduce Supplement S8.6. They retain the fitted network,
+report parameters, original 2500-path feature pilots and generating alternatives.
+Run from the repository root after `neural_report_paths.py`; see
+[REPRODUCE.md](../../REPRODUCE.md) for the preceding commands.
 
-**两国比较及独立内层库复核已完成。结果说明，特征缩放的修正不能普遍替代对周报告条件中心与尺度的核查。** 捷克在改用IQR后，上游修正没有显示明确的额外功效收益；希腊则仍有很大的改善。事后分解还显示，修正上游后，原SD评分也能恢复较强检出能力。因此，当前问题不能只用“SD应当换成IQR”来概括。
+## Five fixed histories
 
-原模型、报告系数和外部数据均未改变。有限范围的比较与换库复核已写入10.8工作稿，原六国实际报告结果和Zenodo归档未替换。正式运行使用13980条完整报告路径，其中5000条为原先导，8980条为新生成的参考／目标；本机运行约43分钟。以下主比较条件于原拟合、固定先导和第一份256次模拟库；第二库复核见文末。
+The check uses three unusual pilot histories and two ordinary controls from
+Czechia and Greece. Each history has 32768 independent latent forecasts with
+seed 2026101002. Conditional negative-binomial moments and tail probabilities
+are integrated over those forecasts. The saved report draws provide checks.
 
-## 主比较：两边都使用IQR
-
-每国每种生成律500条目标，分为10组，每组共享199条独立参考。百分比为拒绝率；最后一列为新规则减原规则的配对差，单位是百分点，括号内为按组计算的点态近似95%区间。
-
-| 国家 | 目标生成律 | 原零输入中心／局部方差 | 条件模拟均值／方差 | 配对差及区间 |
-| --- | --- | ---: | ---: | ---: |
-| 捷克 | 零假设 | 6.4% | 6.0% | −0.4 [−1.88, 1.08] |
-| 捷克 | 扩散系数×1.25 | 6.0% | 6.6% | +0.6 [−0.37, 1.57] |
-| 捷克 | 感染率+0.001/日 | 8.8% | 8.6% | −0.2 [−1.01, 0.61] |
-| 捷克 | 感染率+0.005/日 | 43.0% | 42.4% | −0.6 [−2.26, 1.06] |
-| 捷克 | 报告离散参数×1.5625 | 21.8% | 20.6% | −1.2 [−2.58, 0.18] |
-| 希腊 | 零假设 | 3.4% | 5.6% | +2.2 [0.24, 4.16] |
-| 希腊 | 扩散系数×1.25 | 8.0% | 8.4% | +0.4 [−3.85, 4.65] |
-| 希腊 | 感染率+0.001/日 | 0.4% | 9.2% | +8.8 [6.26, 11.34] |
-| 希腊 | 感染率+0.005/日 | 10.6% | 59.4% | +48.8 [40.70, 56.90] |
-| 希腊 | 报告离散参数×1.5625 | 9.8% | 14.8% | +5.0 [0.88, 9.12] |
-
-捷克四个备择的配对区间均包含0，这是没有观察到明确额外收益，不是已经证明两种方法等效。希腊强感染率备择的改善很大；潜在扩散增加的检出没有明确改善。单独平均能量的上尾检验在希腊强感染率备择下也从11.2%升至54.2%，完整结果保留在 `rates.csv`。
-
-四个主比较零假设拒绝率各自的区间均包含5%，但希腊的零假设配对差区间排除了0，不能略去。独立核查确认参考与零假设目标使用同一生成律、独立随机流、固定先导和模拟库；500条零假设目标在各自临界值处及与组内参考间均无并列，参考临界值也均唯一。没有发现生成律或信息使用错误。这些是只有10组、未作多重调整的点态近似区间，不据此认定两种规则的真实检验水平不同，也不把小幅功效变化都视为稳定优势。给定固定评分信息、目标与参考律匹配时，原排序校准结论仍适用。
-
-![共同IQR评分的检出率及先导能量尾部](results/conditional_moment_power_20261010/conditional_moment_comparison.png)
-
-[PDF图](results/conditional_moment_power_20261010/conditional_moment_comparison.pdf)。图中区间针对每个方法的拒绝率；同路径差异应读上表的配对区间。
-
-## 先导能量的变化
-
-两种残差使用相同的2500条原先导报告路径。平均能量的分布为：
-
-| 国家 | 残差规则 | 平均值 | 中位数 | 95%分位数 | 97.5%分位数 | 最大值 | 样本标准差 |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 捷克 | 零输入中心与局部方差 | 104.676 | 0.867 | 2.073 | 2.412 | 243526.87 | 4880.148 |
-| 捷克 | 条件模拟均值与方差 | 1.006 | 0.883 | 2.076 | 2.420 | 7.33 | 0.570 |
-| 希腊 | 零输入中心与局部方差 | 415.118 | 0.877 | 4.099 | 1101.192 | 103470.46 | 4230.687 |
-| 希腊 | 条件模拟均值与方差 | 1.031 | 0.876 | 2.142 | 2.702 | 7.49 | 0.615 |
-
-捷克的95%及97.5%分位数几乎不变，收缩主要发生在更远的尾部；希腊的这些分位数也明显下降。这区分了极端值大小与尾部所占概率的影响。两国新规则的先导均没有使用方差下限，最小模拟方差分别约为557854和7174；这只是对保存历史的检查，不能保证未来所有历史的有限模拟误差都小。
-
-若使用准确条件均值和方差，且方差高于下限，相应残差满足条件均值为0、条件平均能量为1。该性质给出残差的解释，却不保证某个路径评分的功效最优。本轮使用有限模拟近似，先导平均能量接近1也不是逐历史精度保证。
-
-## 运行前固定的规则
-
-固定原神经 SIR 模型与报告参数。用种子 `2026101003` 产生一份256个标准高斯输入的库，每个输入覆盖原求解器的七天子步。所有国家、所有报告前历史都使用这一份库。它独立于外层路径的生成噪声。
-
-对任意报告前历史 \(H\)，使用原参考模型计算 \(L_i(H)\)，并令
-
-\[
-u_i=aL_i(H),\qquad
-\widehat m(H)=\overline u,\qquad
-\widehat v(H)=\overline{u+\phi u^2}
- +\frac1{256}\sum_i(u_i-\overline u)^2.
-\]
-
-比较两种残差：
-
-- 原零输入中心与切线传播方差，沿用方差下限1；
-- 固定模拟库给出的中心与方差，同样使用方差下限1。
-
-新残差为 \(z=(B-\widehat m(H))/\sqrt{\max\{\widehat v(H),1\}}\)。备择只改变外层路径的生成规则，不改变计算上述条件矩时使用的原参考模型。当前报告不能进入它自己的条件历史。
-
-两种残差都沿用五个特征和原尾方向，并分别在原2500条先导路径上重新计算中位数与四分位距，再取变换后特征的最大值。单独平均能量的上尾检验保留作对照。因此，主比较固定特征合并方式，改变的是残差中心和方差规则。
-
-## 比较规模与计算选择
-
-- 国家：捷克、希腊；初始历史沿用原窗口。
-- 生成律：零假设，以及原扩散系数乘1.25、感染率每天增加0.001或0.005、报告离散参数乘1.5625这四个备择。
-- 每国10组，每组199条参考、每种生成律50条目标，即每个目标生成律500条路径。外层种子为 `2026101004`。
-- 同一批外层报告用于两种残差规则。每组参考库独立，区间按组均值和组内配对差计算，条件于固定模型、内层库和先导。
-- 使用含等号的加一排序。199条参考时，5%拒绝要求目标分数严格超过第10大的参考分数。本轮参考库大小与此前499条的筛查不同，比较应使用本轮共享路径上的基准结果。
-
-统一条件矩的计算比切线近似昂贵。先前五点的实际计时显示，逐历史调用已编译的内层函数，比同时展开多个历史更快，因此本轮采用逐历史计算。每国所有路径的首个历史相同，只计算一次并复用；不另建通用历史缓存。
-
-2026-10-10 又用32个不同的已保存捷克历史核查执行效率，使用第二份256次库，暂停正式进程以免争用资源。排除编译时间、每种执行方式计时三次：现有逐历史同步计算的中位耗时为1.070秒，集中提交后等待为1.027秒，编译后的16历史顺序循环为1.106秒，同时展开4个或16个历史分别为1.833秒和1.893秒。结果完全相同或相对差不超过2.6×10⁻¹⁵。这次小样本中集中等待仅快约4%，未据此改动正式实现；扩大批量反而更慢。这不证明现有实现最优，但没有显示值得重启实验的明显执行方式收益。
-
-另用保存的报告序列检查重复计算：排除已经复用的共同首历史，在两国111840个先导、参考及目标历史中，以完整报告前缀为键时，按数据集内复用可减少839次（0.75%）；跨数据集合并可减少2760次（2.47%）。这些前缀重复都在第二次报告之前，后续完整前缀无重复。这里只统计相同报告前缀能直接确认的相同历史；这项已确认收益不足以为本轮另加跨数据集缓存。
-
-选用256个内层输入是精度与计算量的折中。对固定的这份库，三个异常历史的方差估计分别约为已有32768次核查值的88.7%、85.5%、83.3%；两个普通对照约为93.5%、95.5%。这些数值不构成所有历史的误差保证，也没有据此另选一个更有利的随机种子。
-
-## 如何判断结果
-
-共同内层库和先导属于评分时固定的信息。给定这些信息，新评分是历史与报告的确定性函数；目标和参考仍使用相同规则。内层估计不精确，不自动破坏零假设匹配时的蒙特卡洛排序保证，但会影响检出能力和残差解释。
-
-本轮评估的是**有限模拟库定义的具体规则**，不是精确条件矩。少数历史仍可能没有抽到正流量，导致方差很小或为零；方差下限保证评分有定义，不表示这种误差已经消失。
-
-评价同时查看零假设拒绝率、四个备择下的检出率、先导特征尺度、全局阈值、方差下限使用情况，以及相关分量是否可能越过全局阈值。实际报告的重新评分仅作回顾性描述，不能用来挑选规则。
-
-两种规则分别重算了残差及先导变换，综合分数的数值单位不完全相同。因此，共同路径上的配对差可以评价这次统一替换，却不能单凭新阈值较小，把检出率变化归因于阈值下降。这里也没有单独识别修正中心、修正方差和重新估计先导变换各自的贡献。相关项的理论上界高于阈值，只说明该分量有可能独自触发拒绝；是否改善依赖偏离的检出仍需对应的备择。
-
-这是一轮规模有限的机制比较。它不能估计一般内层库间或重新训练后的变异，也没有专门只改变依赖结构的备择。若改善没有出现，同样保留结果，不继续调整规则直到出现优势。
-
-## 保存数组的事后分解
-
-在看到捷克两种残差的IQR评分功效几乎相同后，追加一次原SD评分的复算。两种残差分别使用自己的先导中位数和样本标准差，其他五个特征及尾方向不变，与IQR组成一个两行两列的比较。它只读取相同的已保存路径，用于检查上游尺度修正是否也恢复原SD评分中的幅度信息；没有新增模拟。四个备择全部保留，主比较仍为预先固定的IQR评分，不能根据这个事后表挑选表现最好的评分。
-
-该分解直接从原应用的偶数下标路径重建旧先导，并核对五项特征及标准差；不要求先运行六国评分筛查。结果保存在 `sd_followup_rates.csv` 和 `sd_followup_paired.csv`。
-
-在感染率增加0.005/日的同一批路径上，结果为：
-
-| 国家 | 残差规则 | SD综合评分 | IQR综合评分 |
-| --- | --- | ---: | ---: |
-| 捷克 | 原零输入中心与局部方差 | 3.4% | 43.0% |
-| 捷克 | 条件模拟均值与方差 | 46.8% | 42.4% |
-| 希腊 | 原零输入中心与局部方差 | 4.2% | 10.6% |
-| 希腊 | 条件模拟均值与方差 | 66.8% | 59.4% |
-
-SD评分下，上游替换的配对增幅分别为43.4 [35.19, 51.61]和62.6 [56.80, 68.40]个百分点。相应SD零假设率为捷克6.0%→6.4%、希腊4.4%→5.8%。这支持局部尺度近似与SD缩放共同造成原评分对这一幅度偏离的低敏感性；不说明SD在一般问题上优于IQR，也不把一个备择的较高检出率用作普遍默认规则的选择依据。全部其他备择同样保存在上述两表。
-
-## 仍需保留的限制与修改含义
-
-IQR评分下，相关分量的可达上界为 `(1+abs(pilot median))/pilot IQR`。捷克在两种残差规则下均有3/10组参考阈值达到或超过该上界；希腊从10/10组降到5/10组。希腊原阈值的最小值、中位数、最大值分别为4.705、26.768、432.646，上界3.352；新阈值为2.746、3.203、3.864，上界3.174。这说明上游修正缓解了该分量被拒绝阈值排除的问题，仍未保证它在每组参考中都能独自触发拒绝。这里没有专门的依赖备择，不能进一步声称依赖检出能力已经恢复。
-
-两国本轮保存的先导、参考、所有目标与实际报告，新规则均未使用方差下限，也没有零模拟方差。这个结果不保证其他历史或另一份有限模拟库也如此。模拟均值和方差不是精确条件矩；文末另给一次换库复核；两库仍不足以估计一般库间变异，也没有评估重新训练或全部六国的变异，也没有证明拟合后目标与参考的分布差距减小。
-
-实际报告使用本轮1990条合并参考得到的IQR排序，捷克为0.08890→0.08739，希腊为0.31642→0.33551；这些是已查看窗口的回顾性描述。它们没有因为功效改善而变得更显著，也没有用于挑选残差或评分。
-
-新版据此加入局部近似适用范围的比较，明确综合评分是需要按诊断目标选择的构造。IQR可以处理特征缩放的一部分问题，但本轮希腊对照已经表明它不能替代上游核查。尚不把某一种组合宣布为通用最优方案，也不据两国结果直接替换六国应用表。主定理、真实分布匹配条件和拟合误差问题应继续与这次敏感性比较分开。
-
-## 已完成的检查
-
-独立重算了两国所有保存特征对应的评分、排序与分量越过全局阈值事件，逐项一致；旧先导五项特征及标准差与原应用路径重建值完全一致。生成规则和当前报告不进入其自身条件历史的约束经过另一次代码复核。正式图已查看，无文字或数据遮挡。
-
-## 复现
-
-在项目根目录使用原有环境，先完成 `neural_report_paths.py` 所需的原输入与先导路径，再运行：
-
-```powershell
-.venv\Scripts\python.exe -B experiments/sir_case_observation/conditional_moment_power.py
-.venv\Scripts\python.exe -B experiments/sir_case_observation/analyze_conditional_moment_power.py
-.venv\Scripts\python.exe -B experiments/sir_case_observation/plot_conditional_moment_power.py
-.venv\Scripts\python.exe -B experiments/sir_case_observation/analyze_conditional_moment_sd.py
+```text
+.\.venv\Scripts\python.exe experiments/sir_case_observation/conditional_scale_check.py --out-dir experiments/sir_case_observation/results/conditional_scale_check_reproduced
 ```
 
-默认结果目录为 [`results/conditional_moment_power_20261010/`](results/conditional_moment_power_20261010/)。模拟脚本拒绝覆盖已有运行；重复运行时用 `--out-dir` 指定另一个目录，分析脚本也传入同一目录。模型与外部数据仍使用原归档。`code/` 提供脚本、小表和设置，大型数组由命令生成。
+## Complete paths and the first inner bank
 
-`rates.csv` 和 `paired.csv` 分别保存拒绝率和同路径配对差，`group_rates.csv` 保存各组结果；`floors.csv` 记录方差下限与零方差使用情况；`pilot_scales.csv`、`pilot_energy_summary.csv`、`thresholds.csv` 和 `component_rejections.csv` 用于检查特征缩放及最终拒绝区域。分量越过全局阈值的事件可以重叠，比例不能相加。`observed_comparison.csv` 仅保存实际报告的回顾性排序。
+The comparison uses the same outer paths for two residual rules: the original
+zero-input centre and tangent variance, or finite-bank conditional moments.
+Both use variance floor one, five features and separately estimated pilot
+medians and interquartile ranges. An upper-tail mean-energy score is retained.
+One 256-input Gaussian bank, seed 2026101003, is shared by all histories.
+The outer seed is 2026101004. Each country has 10 independent groups with
+199 references and 50 targets per generating law per group.
 
-
-第二份独立内层库由 `conditional_moment_bank_check.py` 生成，种子为 `2026101005`。它重用第一轮所有外层报告路径，只重算条件矩及其评分；不合并两轮目标数或参考组数。命令为：
-
-```powershell
-.venv\Scripts\python.exe -B experiments/sir_case_observation/conditional_moment_bank_check.py
-.venv\Scripts\python.exe -B experiments/sir_case_observation/analyze_conditional_moment_power.py --out-dir experiments/sir_case_observation/results/conditional_moment_bank_check_20261010
-.venv\Scripts\python.exe -B experiments/sir_case_observation/analyze_conditional_moment_sd.py --out-dir experiments/sir_case_observation/results/conditional_moment_bank_check_20261010
-.venv\Scripts\python.exe -B experiments/sir_case_observation/plot_conditional_moment_power.py --out-dir experiments/sir_case_observation/results/conditional_moment_bank_check_20261010
+```text
+.\.venv\Scripts\python.exe experiments/sir_case_observation/conditional_moment_power.py --out-dir experiments/sir_case_observation/results/conditional_moment_power_reproduced
+.\.venv\Scripts\python.exe experiments/sir_case_observation/analyze_conditional_moment_power.py --out-dir experiments/sir_case_observation/results/conditional_moment_power_reproduced
+.\.venv\Scripts\python.exe experiments/sir_case_observation/analyze_conditional_moment_sd.py --out-dir experiments/sir_case_observation/results/conditional_moment_power_reproduced
 ```
 
-脚本逐项检查原报告、零输入中心、切线方差、旧残差特征、旧评分和旧排序不变。开发时用相同内层种子进行的小规模复算，所有保存数组均与原计算完全一致；该实现检查不计作独立换库证据。
+The SD comparison was added after the IQR results were examined. It changes
+feature scaling on the same paths and remains a post hoc decomposition.
+All null and alternative rates are retained, including the absence of a
+clear IQR gain in Czechia and adverse volatility comparisons.
 
+## Second inner bank
 
-## 第二份内层库的复核与入稿
+Seed 2026101005 supplies another 256-input bank. Every outer report path,
+pilot and group assignment is retained; the banks are not independent outer
+experiments. The original-rule features and ranks are checked for equality.
 
-使用独立种子 `2026101005`、同样的256个输入重算全部原先导、参考、目标和实际报告；没有生成新的外层报告路径。本机本轮用时约40分钟。强感染率备择（每天增加0.005）的比较为：
+```text
+.\.venv\Scripts\python.exe experiments/sir_case_observation/conditional_moment_bank_check.py --source-dir experiments/sir_case_observation/results/conditional_moment_power_reproduced --out-dir experiments/sir_case_observation/results/conditional_moment_bank_check_reproduced
+.\.venv\Scripts\python.exe experiments/sir_case_observation/analyze_conditional_moment_power.py --out-dir experiments/sir_case_observation/results/conditional_moment_bank_check_reproduced
+.\.venv\Scripts\python.exe experiments/sir_case_observation/analyze_conditional_moment_sd.py --out-dir experiments/sir_case_observation/results/conditional_moment_bank_check_reproduced
+```
 
-| 国家 | 特征缩放 | 原局部残差 | 条件模拟，第一库 | 条件模拟，第二库 |
-| --- | --- | ---: | ---: | ---: |
-| 捷克 | SD | 3.4% | 46.8% | 47.2% |
-| 捷克 | IQR | 43.0% | 42.4% | 43.4% |
-| 希腊 | SD | 4.2% | 66.8% | 66.2% |
-| 希腊 | IQR | 10.6% | 59.4% | 60.6% |
-
-两国、五种生成律、两种综合评分共20项新拒绝率中，两库的最大绝对差为1.4个百分点，出现在捷克报告离散备择的IQR评分（20.6%→22.0%）。原残差的报告数组、中心、切线方差、特征、评分和排序逐项相同。第二库所有新残差的保存历史均无方差下限或零方差。相关分量不能单独越过全局阈值的组数为捷克2/10、希腊3/10，第一库分别为3/10、5/10；因此，主要四组合比较保留，不代表分量贡献完全相同。
-
-四项新综合评分的零假设区间仍包含5%；捷克新SD的实际拒绝率为7.4%，区间[4.53%,10.27%]。希腊IQR新旧残差的零假设配对差仍为2.2个百分点，不能把观察到的零假设率称为完全相同。全部零假设、四个备择、不利结果和配对区间保存在[第二库结果](results/conditional_moment_bank_check_20261010/)的 `rates.csv`、`paired.csv`、`sd_followup_rates.csv` 和 `sd_followup_paired.csv`。
-
-这一复核支持主要比较在此次换库后保留，不证明条件矩已经收敛或所有历史都近似准确。两库共用外层报告和分组，不能相加为更多独立样本，也没有用于挑选一个更有利的库。按照本轮预定范围，到此停止扩展模拟。
-
-结果已作为应用中的近似核查写入10.8稿：方法部分区分残差尺度与特征缩放；应用末尾恢复传播尺度的收益随备择改变的发现，并用一个段落说明固定拟合下的局部近似问题。四组合表放在补充S8.6，编号为S15；五点条件矩、完整两库结果及计算规则也在该节。讨论将这一检查与拟合误差机制分开，保持原有主线。没有新增一般方法或理论章节，六国实际报告结果继续使用原评分规则。正文和补充已配对编译并查看受影响页面；原理论、公式和全部表格数值保留。
+Included results use directory names ending in `_20261010`; these commands
+use new `_reproduced` directories because simulations refuse to overwrite an
+existing run. The tables include rates, paired group intervals, component
+checks, pilot scales and SD results. Intervals condition on the fixed pilot
+and bank. They do not measure fitting or general integration uncertainty.

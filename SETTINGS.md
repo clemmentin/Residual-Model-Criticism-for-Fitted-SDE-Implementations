@@ -37,5 +37,5 @@ training countries, validation country and reconstruction horizon:
 * Training-data seed `SEED = 42`, set in `config.py`.
 
 Country draws, simulation seeds and full commands are listed in
-[REPRODUCE.md](REPRODUCE.md#key-settings). The supplement's "Fitted
+[REPRODUCE.md](REPRODUCE.md). The supplement's "Fitted
 implementation" section describes the model and training calculation.

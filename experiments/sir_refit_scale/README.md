@@ -1,204 +1,80 @@
-# SIR 重复拟合：尺度收益、误报与减权代价
+# Repeated fitting in a controlled SIR model
 
-**后续联合训练对照已经完成：** 在相同 64 个训练样本上补充易感者终点、用精确联合密度拟合后，白化误报率从 72.64% 降到 5.20%，弱方向噪声的拒绝率仍为 58.18%。因此，下文的高误报应限定于“训练只观察感染者”的信息条件。详见[联合训练及误差分组](joint_training/README.md)。原有结果和权重对照均保留。
+This experiment supplies main Figure 5 and Supplement S6. It uses synthetic
+transitions and does not require the OWID data or the fitted neural model.
 
-2026-10-07。已经完成已知参数对照及两种训练量下各 10,000 次完整重复。每次重新生成训练数据、拟合感染率、生成参考路径和未来目标；未知参数的两组共做了 20,000 次独立拟合。
+## Design
 
-**这组实验直接显示：白化可以增加对弱方向偏离的敏感性，但也会放大感染率拟合误差；减弱该方向可以大幅降低误报，同时损失对该方向偏离的检出能力。** 大量训练数据下，白化的误报明显下降。本轮减权规则没有建立精确 5% 校准保证，不能把“接近 5%”写成已经控制在 5%。
+The state is the susceptible fraction S and infectious log-fraction Z.
+Each day has two Euler substeps of length 0.5. The generating parameters
+are beta = 0.2, gamma = 0.1 and sigma = 0.05, with initial S = 0.99 and
+I = 0.001. The future window has 20 days. These discrete transitions have
+exact covariance formulas; the experiment does not approximate that covariance.
 
-这是简化 SIR 的受控机制实验。训练只观察感染者对数的一日增量，诊断观察两个状态。没有重训主稿的神经网络，也没有模拟病例报告、七日平滑或状态重建；本轮数值不能直接移给主稿真实应用。
+Only beta is fitted. The first design observes 64 or 16,384 independent
+one-day infectious log-increments. A separate known-parameter case is included.
+The joint-training design adds the susceptible endpoint to each of the same
+64 transitions and fits beta using the exact joint density.
 
-## 主要结果
+Four scores use fixed weights, covariance whitening, reduced weighting of
+the low-variance residual component, or the infectious component alone.
+The reduced weight adds 4 K times the estimated training variance times
+the squared centre derivative to the residual variance. The factor 4 was
+chosen before the pilot run. This weighting rule has no asserted 5% guarantee.
+The relevant variance is the remaining variance after linear adjustment;
+it is not a general conditional variance given the infectious endpoint.
 
-每次使用 499 条新参考路径，按同一分数的加一上尾秩在 5% 门槛拒绝。以下是从拟合参数生成参考路径的实际程序结果。两种偏离仅作用于未来目标，训练数据始终来自未改变的生成模型。
+Future targets follow the null or one of two alternatives: multiply sigma
+by 1.2 with its Ito drift correction, or add independent noise to S after
+each day with standard deviation equal to the square root of the generating
+null model's remaining linear residual variance at that state. Training
+always follows the null model.
 
-| 训练量 | 评分权重 | 零假设误报率 | 波动强度增大时的拒绝率 | 弱方向增加噪声时的拒绝率 |
-| --- | --- | ---: | ---: | ---: |
-| 参数已知 | 固定双分量权重 | 4.83% | 35.94% | 5.65% |
-| 参数已知 | 完整白化 | 5.08% | 52.43% | 57.82% |
-| 参数已知 | 考虑训练误差的减权 | 5.08% | 52.43% | 57.82% |
-| 参数已知 | 只看感染者分量 | 4.84% | 35.51% | 4.84% |
-| 64 | 固定双分量权重 | 16.97% | 49.98% | 18.52% |
-| 64 | 完整白化 | 72.64% | 89.45% | 90.27% |
-| 64 | 考虑训练误差的减权 | 5.71% | 36.48% | 5.80% |
-| 64 | 只看感染者分量 | 5.32% | 35.61% | 5.32% |
-| 16,384 | 固定双分量权重 | 5.22% | 35.14% | 6.36% |
-| 16,384 | 完整白化 | 5.78% | 53.44% | 59.13% |
-| 16,384 | 考虑训练误差的减权 | 5.64% | 45.29% | 24.41% |
-| 16,384 | 只看感染者分量 | 5.30% | 34.31% | 5.30% |
+Each formal run uses seed 2026100702, 10,000 independent repetitions and
+499 fresh references per repetition. Methods share random inputs within
+a repetition. Each repetition includes new training, fitting, references
+and targets. The rank threshold is 0.05; reported Wilson intervals are
+pointwise. Joint training preserves the original infectious observations
+and uses a separate random stream for the added training information.
 
-参数已知时，训练方差为零，所以减权规则逐路径等于完整白化。这两行是同一个评分的重复呈现，不是独立证据。
+References are generated either from the fitted parameter or, in a separate
+comparison, from the true null parameter with the same fitted scoring rule.
+The latter measures sensitivity at a common rank level; it is not the power
+of the fitted-reference procedure. Figure 5 keeps the two comparisons separate.
 
-训练量为 64 时，完整白化与减权的误报率单项 95% Wilson 区间分别为 [71.76%,73.50%]、[5.27%,6.18%]。配对误报率下降 66.93 个百分点，近似 95% 区间为 [65.99,67.87] 个百分点。后一个误报率仍超过名义 5%，本轮没有隐藏这个差距。
+## Reproduce
 
-训练量为 16,384 时，白化误报率的区间为 [5.34%,6.25%]，仍有残余偏差。两种训练量已经显示误报随拟合精度提高而减小，但不证明这两个有限训练量下精确校准。
-
-## 在同一水平下比较敏感性
-
-误报为 72.64% 的检验，对偏离拒绝 90.27% 不能直接当作值得采用的检出优势。因此，每次另生成 499 条真实参数下的零假设路径，仍用该次拟合确定的评分，另作一组秩比较。
-
-给定训练，真实零假设目标和这组对照参考采用同一生成分布。因此，在连续评分下，这组比较有相同的 5% 蒙特卡洛排序水平。它使用实验中已知的真实参数，只用于公平比较敏感性，不是最终拟合参考程序的功效。
-
-| 训练量 | 评分权重 | 同一水平下：波动强度增大 | 同一水平下：弱方向增加噪声 |
-| --- | --- | ---: | ---: |
-| 参数已知 | 固定双分量权重 | 36.05% | 5.76% |
-| 参数已知 | 完整白化 / 减权 | 52.36% | 57.89% |
-| 参数已知 | 只看感染者分量 | 35.81% | 4.90% |
-| 64 | 固定双分量权重 | 31.21% | 5.55% |
-| 64 | 完整白化 | 29.32% | 35.01% |
-| 64 | 考虑训练误差的减权 | 34.36% | 4.59% |
-| 64 | 只看感染者分量 | 34.25% | 4.53% |
-| 16,384 | 固定双分量权重 | 34.96% | 6.24% |
-| 16,384 | 完整白化 | 51.44% | 57.06% |
-| 16,384 | 考虑训练误差的减权 | 44.51% | 23.44% |
-| 16,384 | 只看感染者分量 | 34.45% | 5.44% |
-
-减权的代价取决于偏离方向。训练少时，它对整体波动增大的敏感性高于受拟合误差影响的白化，却丢失了几乎全部弱方向噪声信号。训练多时，白化对弱方向的检出率为 57.06%，减权后为 23.44%；只看感染者分量为 5.44%。这说明简单分量检查的稳定性与联合方向提供的信息需要一起考虑。
-
-![重复拟合后的误报与敏感性](results/refit_comparison.png)
-
-上排是实际拟合参考程序的拒绝率；下排使用独立真实零假设参考。误差条为单项 95% Wilson 区间。下排零假设的模拟比例为 4.52%–5.61%；排序水平的依据是同分布参考构造，不是要求每一个有限模拟比例恰好为 5%。这些区间没有作同时调整。
-
-## 为什么能把差异归因于拟合与权重
-
-这次使用精确的一日协方差，不使用局部传播近似。模型、目标偏离和参考生成规则在权重之间保持相同；主要分数都是二次能量。因此，差异没有混入新增特征、不同目标分布或协方差线性近似误差。
-
-在初始状态上，比较真实与拟合零噪声预测中心，得到如下均方根：
-
-| 训练量 | 感染率估计误差 | 感染者方向的标准化中心误差 | 白化弱方向的标准化中心误差 | 减权后弱方向的标准化中心误差 |
-| --- | ---: | ---: | ---: | ---: |
-| 64 | 0.006374 | 0.1262 | 2.4983 | 0.1127 |
-| 16,384 | 0.000395 | 0.0078 | 0.1541 | 0.0905 |
-
-同一次感染率拟合误差，在感染者方向上相对其噪声尺度较小，在易感者剩余方向上却可以很大。训练量增加后，未标准化误差和白化后的误差一起下降。减权降低了该误差对评分的影响，但同时减少了这一方向的新噪声对评分的影响。
-
-表中标准化中心误差针对同一个初始状态，不把它写成全部未来历史上的上界。固定双分量权重也不是自动安全的：本轮它在少量训练数据下有 16.97% 的误报，说明固定权重的相对尺度同样会影响拟合误差的后果。
-
-## 生成模型与训练
-
-状态是易感者人口比例 S 和感染者对数 Z=log I。模型为：
+Run from the repository root with the packages in `requirements.txt`:
 
 ```text
-dS = -beta * S * exp(Z) dt
-dZ = (beta * S - gamma - sigma^2/2) dt + sigma dW
-```
-
-设置为 beta=0.2、gamma=0.1、sigma=0.05，初始 S=0.99、I=0.001。每日观测一次，用两个大小 h=0.5 的 Euler 子步，未来窗口为 K=20 天。这里固定并检查的是这个数值实现，不把两子步协方差当作连续时间精确协方差。
-
-给定日初 S、Z，两个子步为：
-
-```text
-S1 = S - h*beta*S*I
-Z1 = Z + h*(beta*S-gamma-sigma^2/2) + sigma*sqrt(h)*epsilon1
-S2 = S1 - h*beta*S1*exp(Z1)
-Z2 = Z1 + h*(beta*S1-gamma-sigma^2/2) + sigma*sqrt(h)*epsilon2
-```
-
-训练包含 n 个从相同已知初始状态开始的独立一日感染者对数增量，不观察训练日末 S。它们精确服从正态分布，均值为：
-
-```text
-mu(beta) = H*beta*S0 - h^2*beta^2*S0*I0 - H*gamma - H*sigma^2/2
-```
-
-方差为 sigma²H，H=1。用样本均值反解 mu 得到该训练观测下的精确高斯最大似然估计，参数限制在 [0.001,1]。本轮全部拟合都没有触及边界；没有删除任何拟合或路径。训练信息只包含感染者这一点是本实验的条件，不能声称这是同时观察两个训练状态时的最佳拟合程序。
-
-## 精确协方差与三种原定权重
-
-日初状态固定时，S1 是确定的。令：
-
-```text
-A = h*beta*S1*I*exp(h*(beta*S-gamma-sigma^2/2))
-t^2 = sigma^2*h
-```
-
-则 S2=S1-A exp(t epsilon1)，Z2 的随机部分为 t(epsilon1+epsilon2)。零噪声预测为 mS=S1-A，以及当前日初状态下的 mZ=Z+h*beta*(S+S1)-H*gamma-H*sigma²/2，所以无需线性近似即可得到：
-
-```text
-Var(Z2) = 2*t^2
-c = Cov(S2,Z2)/Var(Z2) = -A*exp(t^2/2)/2
-v = Var(S2 - c*Z2) = A^2*exp(t^2)*(expm1(t^2)-t^2/2)
-```
-
-v 是扣除线性贡献后的剩余方差。联合转移并非高斯，v 不能称为一般意义下给定 Z2 的条件方差。这里白化只使用精确协方差；排序检验不假设白化后独立正态。
-
-定义 rS=S_next-mS、rZ=Z_next-mZ。三种原定评分均对窗口内二次能量求和，再除以 2K：
-
-- 固定双分量权重：`(rZ^2 + (rS/I0)^2)/(sigma^2 H)`。I0 是预先已知的共同初始值；权重不随拟合改变。
-- 完整白化：`rZ^2/(sigma^2 H) + (rS-c*rZ)^2/v`。
-- 减权：保留感染者项，将弱方向的分母改为 `v + 4*K*Var_hat(beta_hat)*d^2`。
-
-其中 `Var_hat(beta_hat)=sigma^2 H/(n*mu'(beta_hat)^2)` 是训练最大似然估计的代入方差近似；d 固定当前协方差给出的 c，只对零噪声中心求导，即 `d=partial_beta mS-c*partial_beta mZ`。同一个拟合误差进入未来多个残差，因此用 K 放大其估计影响。系数 4 在试运行前固定，本轮没有搜索它，也没有把该规则写成理论保证。
-
-这些权重函数在训练后固定，沿各路径的当前状态计算其值。目标和参考使用相同的拟合参数、中心和权重规则。
-
-正式三权重批次完成后，为对应主稿的感染者单分量检查，追加 `rZ^2/(sigma^2 H)` 对照。它使用相同随机输入重新评分，原三权重的全部拒绝计数和区间逐项复现。原定结果与设置保存在 results/three_weight_comparison.csv 和 results/three_weight_settings.json；追加过程没有替换或重新选择原三种权重。
-
-## 两种未来偏离
-
-1. 波动强度增大：未来目标的 sigma 乘 1.2，同时使用该 sigma 对应的 Itô 漂移修正；其余系数保持真实值。
-2. 弱方向增加噪声：每个完整观测步后，在 S 上增加独立零均值正态扰动，标准差为该当前状态下生成零假设模型的 sqrt(v)。这是一项明确的离散转移扰动，不把它解释为已经识别的疫情机制。它使当步线性剩余方差加倍；随后状态正常进入下一步。
-
-训练从不来自偏离模型。每次的零假设目标和两个偏离目标共用底层正态输入，权重之间也配对。不同重复重新生成全部随机量；参考和训练、未来目标彼此独立。
-
-## 计算与核对
-
-- 初始及零噪声轨迹第 10、20 天的状态各做 200,000 次直接一日模拟。剩余方差的模拟值/精确值为 0.9952–0.9987。
-- 白化能量与直接协方差逆矩阵能量的相对差约 1e-15；中心导数与有限差分一致；精确训练均值反解得到原 beta。
-- 参数已知时，减权与白化的分数及参考秩逐项相同。
-- 参数已知时，感染者单分量能量有独立的卡方分布推导。结合 499 条参考的随机次序阈值，整体波动偏离的解析检出率为约 34.90%；模拟为 35.51%，其蒙特卡洛区间包含解析值。该核对同时包含 Itô 修正。
-- 原三权重追加单分量对照后结果完全复现；完整核对见 numerical_checks.csv 和 independent_checks.json。
-
-所有比例及区间以独立外层重复为单位，包含重新训练和重新生成参考库的变异。配对差利用同一次重复中的联合拒绝计数。报告的各项 95% 区间没有同时调整；没有用共用参考库的目标数冒充独立拟合次数。
-
-## 试运行与正式批次
-
-先用种子 2026100701，128 次重复、199 条参考核对程序。保持模型参数、训练量、权重规则、20% 波动增大和弱方向扰动强度不变，再用独立种子 2026100702，各做 10,000 次重复、499 条参考。
-
-试运行结果完整保存在 pilot/。单分量对照是正式三权重批次后的追加，已在上文单列。没有按正式结果调整减权强度、训练量、目标强度或删除不利结果。
-
-## 与论文的关系
-
-这组实验补充了第四节的三项连接：噪声从感染者方向传播后形成的弱方向可以增加检出信息；相同感染率拟合误差在弱方向上会被明显放大；减权降低其影响，同时付出与偏离方向有关的敏感性代价。它也显示，固定双分量权重不自动消除拟合误差。
-
-可以把它写成非线性 SIR 的机制实验。它尚不验证主稿神经网络完整训练流程的校准，不证明本轮减权规则的误报上界，也不证明真实数据中的异常来自参数拟合误差。主稿真实应用仍需按自己的观测和重建过程解释。
-
-## 复算
-
-在项目根目录运行：
-
-```powershell
 .\.venv\Scripts\python.exe -B experiments/sir_refit_scale/run.py
 .\.venv\Scripts\python.exe -B experiments/sir_refit_scale/summarize.py
-```
-
-默认设置会重新生成正式批次。主要数值依赖 NumPy、pandas；作图还使用 Matplotlib，独立解析核对使用 SciPy，均为项目已有依赖。本轮使用 Python 3.13.6、NumPy 2.4.2、pandas 3.0.1、SciPy 1.17.0、Matplotlib 3.10.8，CPU、双精度。
-
-试运行命令：
-
-```powershell
-.\.venv\Scripts\python.exe -B experiments/sir_refit_scale/run.py --replicates 128 --references 199 --seed 2026100701 --out-dir experiments/sir_refit_scale/pilot
-```
-
-当前代码包含追加的感染者单分量对照，重算试运行会多出该对照；原三种评分的设置保持不变。若读取 comparison.csv，使用 `keep_default_na=False`，以保留目标名称字符串 `null`。
-
-- [run.py](run.py)：训练、拟合、目标与参考模拟、评分和汇总。
-- [summarize.py](summarize.py)：从结果生成表图，并作独立解析核对。
-- [正式设置](results/settings.json)、[完整比较](results/comparison.csv)、[简表](results/summary.csv)、[配对差](results/paired.csv)、[拟合误差](results/fitting.csv)。
-- 每个 n 的 `n*_replicates.npz` 保存各次拟合、目标分数、参考超过计数及中心误差；结合种子、批量大小和设置可以重算全部比例。不额外保存数以亿计的原始噪声输入。
-- [可导出的图](results/refit_comparison.pdf)、[精确协方差核对](results/numerical_checks.csv)、[独立解析核对](results/independent_checks.json)。
-
-上述批次只涉及受控 SIR；没有重训真实应用的神经模型，也没有改动历史应用结果。
-
-## 正文中的训练信息与减权图
-
-2026-10-10：用上述保存结果生成两面板英文图，不重新拟合或模拟。
-
-```powershell
+.\.venv\Scripts\python.exe -B experiments/sir_refit_scale/joint_training.py
 .\.venv\Scripts\python.exe -B experiments/sir_refit_scale/plot_manuscript.py
 ```
 
-- [作图脚本](plot_manuscript.py) 读取原批次和联合训练的 `comparison.csv` 及 `settings.json`。
-- 左面板使用各次拟合参数生成参考，比较三种训练与权重组合的零假设拒绝率。增加状态观测改变拟合以及据此构造的参考和评分；在原拟合上减权只改变评分。
-- 右面板使用真实参数参考，保留各次仅观察感染者的拟合评分，只比较对易感者坐标所加噪声的敏感性。它是共同水平下的理想比较，不是左面板程序的功效。
-- 两边均为 64 条训练转移、10,000 次独立完整重复、每次 499 条新参考；误差条直接使用原表的单项 95% Wilson 区间，虚线为 5%。区间未作同时调整。
-- [PDF](results/controlled_sir_training_weights.pdf)、[PNG](results/controlled_sir_training_weights.png) 与 [五行作图数据](results/controlled_sir_training_weights.csv) 在 `results/`。五个拒绝计数已与保存的重复数组逐项核对。
+Run the base experiment before joint training, which reads the saved base
+replicate arrays to check pairing. The two simulation scripts regenerate
+the large arrays locally. To redraw Figure 5 from the included result
+tables, run only `plot_manuscript.py`.
+
+## Included results
+
+- `results/comparison.csv`, `paired.csv` and `fitting.csv` contain all base
+  rejection rates, paired differences and fitted-parameter summaries.
+- `joint_training/comparison.csv`, `paired.csv` and `fitting.csv` contain
+  the corresponding results after adding susceptible training observations.
+- Both directories contain `settings.json`. Numerical checks are in
+  `results/numerical_checks.csv`, `results/independent_checks.json` and
+  `joint_training/likelihood_checks.json`.
+- `results/controlled_sir_training_weights.csv` contains the five Figure 5 rows.
+- `results/three_weight_comparison.csv` and `three_weight_settings.json`
+  preserve the original three-score results. The infectious-only score was
+  added later using the same random inputs; `summarize.py` checks that the
+  original rejection counts are reproduced.
+
+Use `keep_default_na=False` when reading comparison CSVs with pandas so that
+the target name `null` remains a string. Keep the recorded batch size and
+seeds when replaying the same random streams. Preliminary runs used seeds
+2026100701 and 2026100703 with 128 repetitions and 199 references; their
+results are not part of this minimal package.

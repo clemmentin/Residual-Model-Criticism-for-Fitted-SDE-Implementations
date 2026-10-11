@@ -284,11 +284,63 @@ def audit_country(country, output_dir, observed_only=False):
     return result
 
 
+def audit_mda_one_day(output_dir):
+    """Reproduce the 20,000-draw variance check in Supplement S7."""
+    # This recorded calculation used float32 simulation and float64 summaries.
+    jax.config.update("jax_enable_x64", False)
+    cfg = native._config("MDA")
+    cache_path = config_module.get_cache_path(cfg)
+    data = native.load_cached_data(cfg) if cache_path.exists() else load_audit_data(cfg)
+    model = native._load_common_original9_model(cfg, data)
+    context = native._make_context(model, data, cfg)
+    position = data.val_features_df.index.get_loc("2022-06-11")
+    history = jnp.asarray(
+        data.val_features_df.iloc[
+            position - context["raw_lookback"] + 1:position + 1
+        ].values
+    )
+    control = context["control_vector"](
+        history, int(data.val_features_df.index[position].weekday())
+    )
+    _predicted, tangent_cov, _plugin, _gen, _qv = context["transition_terms"](
+        history[-1], control
+    )
+    _, _, micro_scan = make_probe(model, data, cfg, context)
+    n, seed = 20000, 20260829
+    noise = jax.random.normal(
+        jax.random.PRNGKey(seed), (n, int(context["n_substeps"]))
+    )
+    simulate = eqx.filter_jit(jax.vmap(
+        lambda z: micro_scan(history[-1], control, z, True)
+    ))
+    states, (beta, clipped) = simulate(noise)
+    states = np.asarray(states, dtype=float)
+    covariance = np.cov(states, rowvar=False, ddof=1)
+    tangent = np.asarray(tangent_cov, dtype=float)
+    result = {
+        "country": "MDA", "start_date": "2022-06-11", "end_date": "2022-06-12",
+        "n": n, "seed": seed, "jax_enable_x64": False,
+        "coordinate": "training-normalized log infectious fraction",
+        "sample_covariance_divisor": n - 1,
+        "native_tangent_cov": tangent.tolist(), "mc_cov": covariance.tolist(),
+        "tangent_I_variance_over_mc": float(tangent[1, 1] / covariance[1, 1]),
+        "negative_beta_substeps": int(np.sum(np.asarray(beta) < 0)),
+        "projected_substeps": int(np.sum(np.asarray(clipped))),
+    }
+    with (output_dir / "mda_one_day_variance.json").open("x", encoding="utf-8") as handle:
+        json.dump(result, handle, indent=2)
+        handle.write("\n")
+    print(json.dumps(result, indent=2))
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--countries", nargs="+", default=["FIN", "NOR", "SWE", "LTU", "MDA", "SVN", "BGR", "HUN", "SVK"])
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--observed-only", action="store_true")
+    parser.add_argument("--mda-one-day", action="store_true",
+                        help="Replay the reported 20,000-draw MDA variance check only.")
     args = parser.parse_args()
     # Refuse diagnostic output anywhere inside a frozen evidence/model tree.
     # Logged output must be a fresh directory under tmp.
@@ -296,8 +348,11 @@ def main():
     if not out.is_relative_to((ROOT / "tmp").resolve()):
         raise ValueError("Diagnostic output must be under repository tmp/")
     out.mkdir(parents=True, exist_ok=False)
-    for country in args.countries:
-        audit_country(country.upper(), out, args.observed_only)
+    if args.mda_one_day:
+        audit_mda_one_day(out)
+    else:
+        for country in args.countries:
+            audit_country(country.upper(), out, args.observed_only)
 
 
 if __name__ == "__main__":

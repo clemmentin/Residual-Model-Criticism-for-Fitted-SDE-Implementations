@@ -62,8 +62,6 @@ NAMES = {
     "paper1_intro_audit_motivation": "01_main_motivation",
     "paper1_finite_grid_geometry": "02_main_geometry",
     "paper1_linear_coordinate_sensitivity": "03_main_sensitivity",
-    "paper1_sir_country_diagnostics": "04_main_sir_summary",
-    "01_fixed_calendar": "05_fixed_calendar",
     "02_country_energy_patterns": "06_country_energy",
     "03_window_energy_directions": "07_window_energy",
     "paper1_nordic_window_sensitivity": "paper1_nordic_window_sensitivity",
@@ -261,109 +259,6 @@ def sensitivity_style(fig: Figure) -> None:
                           hspace=.09, wspace=.045)
 
 
-def sir_style(fig: Figure) -> None:
-    fig.set_size_inches(WIDTH, 2.75)
-    fig._suptitle.set_visible(False)
-    for ax in fig.axes:
-        for collection in ax.collections:
-            if isinstance(collection, LineCollection):
-                collection.set_color("#B0AFA9")
-                collection.set_alpha(1)
-                collection.set_linewidth(4.2)
-            elif isinstance(collection, PathCollection):
-                if "held-out" in collection.get_label():
-                    count = len(collection.get_offsets())
-                    colours = [INK]*count
-                    if count >= 2:
-                        colours[1] = ACCENT
-                    collection.set_facecolor(colours)
-                    collection.set_edgecolor("white")
-                    collection.set_sizes([38])
-                else:
-                    collection.set_color(MUTED)
-        for label in ax.texts:
-            label.set_color(MUTED)
-            label.set_fontsize(8.3)
-            if label.get_text() in ("deficit", "excess"):
-                label.set_visible(False)
-        for label in ax.get_xticklabels():
-            label.set_color(INK)
-    for i, shape in enumerate(fig.axes[1].patches):
-        shape.set_facecolor(PAPER if i == 0 else "#FAFAF8")
-    # The caption records the different selection rules and reference ranges.
-    for label in fig.axes[1].texts:
-        text = label.get_text()
-        if text == "rules recorded before evaluation":
-            label.set_text("Fixed calendar")
-        elif text == "descriptive: outcome-filtered pool":
-            label.set_text("Descriptive batch")
-        if label.get_text() in ("Fixed calendar", "Descriptive batch"):
-            label.set_transform(fig.axes[1].get_xaxis_transform())
-            label.set_position((label.get_position()[0], 1.02))
-            label.set_va("bottom")
-            label.set_fontsize(8.2)
-    fig.axes[0].set_title("(a) Global scores", loc="left", fontsize=9.5, pad=23)
-    fig.axes[1].set_title("(b) Energy across five windows", loc="left", fontsize=9.5, pad=23)
-    fig.axes[0].set_ylabel(r"Global score $S_{\mathrm{CE}}$")
-    fig.axes[1].set_ylabel(r"Mean energy $K^{-1}\sum z_k^2$")
-    for ax in fig.axes:
-        ax.get_legend().remove()
-    fig.legend(handles=[
-        Line2D([], [], marker="D", ls="", ms=5, color=INK, label="Observed"),
-        Line2D([], [], color="#B0AFA9", lw=4, label="Reference range"),
-        Line2D([], [], marker="_", ls="", ms=9, color=MUTED, label="Median in (b)"),
-    ], loc="lower center", bbox_to_anchor=(.53, .005), ncol=3,
-        frameon=False, fontsize=8.2, handlelength=1.5, columnspacing=1.5)
-    fig.subplots_adjust(left=.085, right=.98, bottom=.225, top=.77, wspace=.43)
-
-
-def holdout_style(fig: Figure) -> None:
-    """Align the six panels and keep annotations close to their features."""
-    fig.set_size_inches(WIDTH, 5.5)
-    positions = [
-        (.10, .73, .385, .18), (.585, .73, .385, .18),
-        (.10, .42, .385, .18), (.585, .42, .385, .18),
-        (.10, .11, .385, .18), (.585, .11, .385, .18),
-    ]
-    titles = [
-        "(a) CZE: state path", "(b) GRC: state path",
-        "(c) CZE: cumulative energy", "(d) GRC: cumulative energy",
-        "(e) CZE: cumulative residuals", "(f) GRC: cumulative residuals",
-    ]
-    for ax, position, title in zip(fig.axes, positions, titles):
-        ax.set_position(position)
-        ax.set_title(title, loc="left", fontsize=9, pad=9)
-        ax.tick_params(labelsize=8, length=2.5)
-        ax.spines["left"].set_visible(False)
-        ax.yaxis.grid(True, color="#F0EFEC", linewidth=.45, zorder=0)
-        ax.set_axisbelow(True)
-    fig.axes[1].set_ylabel("")
-    fig.axes[3].set_ylabel("")
-    fig.axes[2].set_ylabel(r"$C_E(n)$")
-    fig.axes[4].set_ylabel(r"$C_z(n)$")
-    fig.axes[5].set_ylabel("")
-    fig.axes[2].set_xlabel("")
-    fig.axes[3].set_xlabel("")
-    energy = fig.axes[3]
-    energy.texts[0].set_text(energy.texts[0].get_text().replace("Mean energy:", "Mean:"))
-    energy.texts[0].set_fontsize(8)
-    energy.texts[0].set_color(MUTED)
-    minimum = energy.texts[1]
-    minimum.set_anncoords("axes fraction")
-    minimum.set_position((.74, .065))
-    minimum.set_ha("right")
-    minimum.set_va("bottom")
-    minimum.set_fontsize(8)
-    minimum.arrow_patch.set_visible(False)
-    for ax in fig.axes[4:6]:
-        ax.texts[0].set_fontsize(8)
-        ax.texts[0].set_color(MUTED)
-    for text in fig.texts:
-        if "Global" in text.get_text():
-            text.set_position((.535, .02))
-            text.set_fontsize(8.5)
-
-
 def country_style(fig: Figure) -> None:
     """Use country columns and feature rows on the existing common scales."""
     fig.set_size_inches(WIDTH, 4.45)
@@ -450,8 +345,6 @@ STYLES = {
     "paper1_intro_audit_motivation": motivation_style,
     "paper1_finite_grid_geometry": geometry_style,
     "paper1_linear_coordinate_sensitivity": sensitivity_style,
-    "paper1_sir_country_diagnostics": sir_style,
-    "01_fixed_calendar": holdout_style,
     "02_country_energy_patterns": country_style,
     "paper1_nordic_window_sensitivity": nordic_window_style,
 }
@@ -539,7 +432,8 @@ def mda_dependence_figure() -> None:
         handlelength=1.4, columnspacing=1.2)
     fig.subplots_adjust(left=.08, right=.98, bottom=.22, top=.63, wspace=.43)
     for suffix in ("pdf", "png"):
-        fig.savefig(OUT / f"09_main_mda_dependence.{suffix}", dpi=220)
+        fig.savefig(OUT / f"09_main_mda_dependence.{suffix}", dpi=220,
+                    bbox_inches="tight", pad_inches=0)
     plt.close(fig)
     print("Drew MDA components from their saved reference quantiles", flush=True)
 
@@ -704,26 +598,21 @@ def main(argv=None) -> None:
                            "numeric_data_unchanged": True})
             processed.add(name)
             print(f"Styled {name}; checked {len(before)} numeric arrays", flush=True)
-            booklet.savefig(fig)
-        kwargs.update(dpi=220, bbox_inches=None, pad_inches=0)
+        kwargs.update(dpi=220, bbox_inches=None if stem == "paper1_intro_audit_motivation" else "tight", pad_inches=0)
         return original_save(fig, OUT / f"{name}{Path(filename).suffix}", *args, **kwargs)
 
-    with PdfPages(OUT / "manuscript_figures.pdf", metadata={
-        "Title": "Current manuscript figures",
-        "Subject": "Motivation, geometry, sensitivity, and application figures",
-    }) as booklet, patch.object(Figure, "savefig", save_manuscript_figure):
+    with patch.object(Figure, "savefig", save_manuscript_figure):
         core.make_motivation_figure()
         core.make_nordic_window_sensitivity_figure()
         linear.geometry_figure()
         linear.sensitivity_figure()
         records = {c: candidates.data_source.load_paths(c)
-                   for c in ("CZE", "GRC", "LTU", "MDA", "SVN")}
-        candidates.plot_holdouts(records)
+                   for c in ("LTU", "MDA", "SVN")}
         candidates.plot_country_patterns(records)
         candidates.data_source.OUT.mkdir(parents=True, exist_ok=True)
         windows = candidates.data_source.window_energy_table()
         candidates.plot_windows(windows)
-    assert len(processed) == 7
+    assert len(processed) == 6
     (OUT / "checks.json").write_text(json.dumps(checks, indent=2)+"\n", encoding="utf-8")
 
 

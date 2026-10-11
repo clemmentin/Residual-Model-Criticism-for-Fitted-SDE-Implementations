@@ -51,16 +51,50 @@ def paper_tables(task: str, out_dir: Path) -> None:
 
 
 def paper_figures(out_dir: Path) -> None:
-    """Build the twelve figures cited in the manuscript."""
+    """Build the six main and eight supplementary figures in the October paper."""
+    import subprocess
+    import sys
     from experiments import make_manuscript_figures as styled
 
-    residuals = ROOT / "output/sir_figure_data/residuals"
-    if any(not (residuals / f"{country}_residual_paths.npz").is_file()
-           for country in ("CZE", "GRC")):
-        from experiments.replay_fixed_calendar_residual_paths import main as replay
-        replay()
+    report_paths = ROOT / "experiments/sir_case_observation/results/neural_report_paths"
+    needed = [report_paths / f"{country}_NB_early_observation_fit.npz"
+              for country in ("CZE", "FIN")]
+    missing = [str(path.relative_to(ROOT)) for path in needed if not path.is_file()]
+    if missing:
+        raise FileNotFoundError(
+            "Generate the report-path arrays first (REPRODUCE.md, Report application): "
+            + ", ".join(missing))
     out_dir.mkdir(parents=True, exist_ok=True)
     styled.main(["--out-dir", str(out_dir)])
+    for script in (
+        "experiments/linear_boundary/plot_score_gap.py",
+        "experiments/sir_refit_scale/plot_manuscript.py",
+        "experiments/sir_case_observation/summarize_neural_paths.py",
+    ):
+        subprocess.run([sys.executable, "-B", str(ROOT / script),
+                        "--out-dir", str(out_dir)], cwd=ROOT, check=True)
+    names = {
+        "01_main_motivation": "main_figure_1",
+        "score_comparisons": "main_figure_2",
+        "02_main_geometry": "main_figure_3",
+        "linear_boundary_score_gap": "main_figure_4",
+        "controlled_sir_training_weights": "main_figure_5",
+        "matched_report_cumulative_curves": "main_figure_6",
+        "11_supp_feedback_selection": "supp_figure_S1",
+        "03_main_sensitivity": "supp_figure_S2",
+        "08_main_neural_matching": "supp_figure_S3",
+        "10_main_weight_selection": "supp_figure_S4",
+        "06_country_energy": "supp_figure_S5",
+        "07_window_energy": "supp_figure_S6",
+        "paper1_nordic_window_sensitivity": "supp_figure_S7",
+        "09_main_mda_dependence": "supp_figure_S8",
+    }
+    for source, target in names.items():
+        for suffix in (".pdf", ".png"):
+            path = out_dir / (source + suffix)
+            if path.is_file():
+                path.replace(out_dir / (target + suffix))
+    print(f"Six main and eight supplementary figures written to {out_dir}", flush=True)
 
 
 def main() -> None:
